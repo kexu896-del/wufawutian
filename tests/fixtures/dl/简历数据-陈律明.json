@@ -1,0 +1,147 @@
+{
+  "schema": "resume-workbench/v3",
+  "content": {
+    "info": {
+      "name": "陈 律 明",
+      "phone": "138-0000-0000",
+      "email": "chenlv@example.com",
+      "city": "上海",
+      "intent": "企业法务｜合同与合规方向｜8 年法律从业经验",
+      "extra": []
+    },
+    "hideHeader": false,
+    "photo": "",
+    "identityMode": "placeholder",
+    "summary": "8 年企业法务与律所经验，现负责合同审查与合规管理。独立处理劳动争议和诉讼案件，并参与公司治理与合规制度优化。",
+    "jobs": [
+      {
+        "org": "某科技股份有限公司",
+        "title": "高级法务专员",
+        "date": "2023.03 – 至今",
+        "items": [
+          "起草、审核公司采购、销售及技术服务合同，年审查量 400+ 份，平均反馈周期 2 个工作日；",
+          "推动建立合同模板库与分级审批流程，标准合同覆盖率由 40% 提升至 85%；",
+          "代理劳动争议仲裁与诉讼案件 12 起，胜诉及有利和解率超过 80%。"
+        ]
+      },
+      {
+        "org": "某律师事务所 · 公司与并购部",
+        "title": "律师助理 / 专职律师",
+        "date": "2018.07 – 2023.02",
+        "items": [
+          "参与尽职调查项目 20 余个，负责法律尽调报告撰写与风险清单整理；",
+          "协助起草股权收购协议、增资协议等交易文件，涉及交易金额累计逾 5 亿元。"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "集团采购合同标准化项目",
+        "date": "2024",
+        "bg": "",
+        "role": "",
+        "actions": "梳理 6 大业务线场景，输出 23 套模板与审查指引，审批耗时下降 35%。",
+        "result": ""
+      }
+    ],
+    "edu": [
+      {
+        "school": "某政法大学",
+        "major": "法学硕士 · 民商法方向",
+        "date": "2015.09 – 2018.06"
+      },
+      {
+        "school": "某大学法学院",
+        "major": "法学学士",
+        "date": "2011.09 – 2015.06"
+      }
+    ],
+    "quals": [
+      "法律职业资格证书（A 证）",
+      "企业合规师（高级）",
+      "英语：CET-6，可审阅英文合同"
+    ],
+    "emphasis": [
+      "400+ 份",
+      "85%",
+      "80%"
+    ],
+    "customs": [],
+    "nextId": 1
+  },
+  "layout": {
+    "template": "standard",
+    "sections": {
+      "order": [
+        "summary",
+        "jobs",
+        "projects",
+        "edu",
+        "quals"
+      ],
+      "hidden": [],
+      "aliases": {
+        "summary": "职业概述",
+        "jobs": "工作经历",
+        "projects": "代表项目",
+        "edu": "教育背景",
+        "quals": "专业资格与证书"
+      }
+    },
+    "typography": {
+      "fontFamily": "yahei",
+      "fontSizeStep": "normal",
+      "density": "balanced",
+      "lineRatio": 1.65,
+      "fontScale": 1,
+      "numHl": true,
+      "colorMode": "block",
+      "colorThemeId": "graphite-blue",
+      "useCustomColor": false,
+      "customTheme": null,
+      "colorGroup": "recommended",
+      "showAllThemes": false
+    },
+    "page": {
+      "padPreset": "normal"
+    }
+  },
+  "meta": {
+    "version": 3,
+    "updatedAt": "2026-12-07T08:46:07.308Z",
+    "factSourceVersion": "",
+    "resumeVersion": "",
+    "contentDirty": false,
+    "sampleLoaded": true,
+    "blockingIssues": [],
+    "confirm": {
+      "contacts": false,
+      "facts": false,
+      "privacy": false
+    }
+  },
+  "metadata": {
+    "schemaVersion": "3.0",
+    "factSourceVersion": "",
+    "resumeVersion": "",
+    "editedAt": "2026-12-07T08:46:07.308Z",
+    "contentDirty": false,
+    "requiresFactReview": false,
+    "page_fit_status": "fit",
+    "legacy_export_mode": "draft",
+    "blocked": false,
+    "blocking_issues": [],
+    "risk_flags": [],
+    "origin": "workbench_backup",
+    "review_status": "not_reviewed",
+    "draft_reasons": [
+      "sample_content_remaining",
+      "placeholder_remaining",
+      "identity_information_pending",
+      "fact_review_pending"
+    ],
+    "sampleLoaded": true,
+    "content_snapshot": "{\"info\":{\"name\":\"陈 律 明\",\"phone\":\"138-0000-0000\",\"email\":\"chenlv@example.com\",\"city\":\"上海\",\"intent\":\"企业法务｜合同与合规方向｜8 年法律从业经验\",\"extra\":[]},\"hideHeader\":false,\"sectionTitles\":{\"summary\":\"职业概述\",\"jobs\":\"工作经历\",\"projects\":\"代表项目\",\"edu\":\"教育背景\",\"quals\":\"专业资格与证书\"},\"summary\":\"8 年企业法务与律所经验，现负责合同审查与合规管理。独立处理劳动争议和诉讼案件，并参与公司治理与合规制度优化。\",\"jobs\":[{\"org\":\"某科技股份有限公司\",\"title\":\"高级法务专员\",\"date\":\"2023.03 – 至今\",\"items\":[\"起草、审核公司采购、销售及技术服务合同，年审查量 400+ 份，平均反馈周期 2 个工作日；\",\"推动建立合同模板库与分级审批流程，标准合同覆盖率由 40% 提升至 85%；\",\"代理劳动争议仲裁与诉讼案件 12 起，胜诉及有利和解率超过 80%。\"]},{\"org\":\"某律师事务所 · 公司与并购部\",\"title\":\"律师助理 / 专职律师\",\"date\":\"2018.07 – 2023.02\",\"items\":[\"参与尽职调查项目 20 余个，负责法律尽调报告撰写与风险清单整理；\",\"协助起草股权收购协议、增资协议等交易文件，涉及交易金额累计逾 5 亿元。\"]}],\"projects\":[{\"name\":\"集团采购合同标准化项目\",\"date\":\"2024\",\"bg\":\"\",\"role\":\"\",\"actions\":\"梳理 6 大业务线场景，输出 23 套模板与审查指引，审批耗时下降 35%。\",\"result\":\"\"}],\"edu\":[{\"school\":\"某政法大学\",\"major\":\"法学硕士 · 民商法方向\",\"date\":\"2015.09 – 2018.06\"},{\"school\":\"某大学法学院\",\"major\":\"法学学士\",\"date\":\"2011.09 – 2015.06\"}],\"quals\":[\"法律职业资格证书（A 证）\",\"企业合规师（高级）\",\"英语：CET-6，可审阅英文合同\"],\"emphasis\":[\"400+ 份\",\"85%\",\"80%\"],\"customs\":[],\"sections\":[{\"key\":\"summary\",\"visible\":true},{\"key\":\"jobs\",\"visible\":true},{\"key\":\"projects\",\"visible\":true},{\"key\":\"edu\",\"visible\":true},{\"key\":\"quals\",\"visible\":true}]}",
+    "identity_mode": "placeholder"
+  }
+}

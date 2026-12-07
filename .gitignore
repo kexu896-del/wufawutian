@@ -1,0 +1,8 @@
+# Local user assets, never commit.
+career-assets/
+
+# Local browser/profile and generated previews.
+_browser/
+
+# Generated release package; rebuild from source, do not commit.
+.release/

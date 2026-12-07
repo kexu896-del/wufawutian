@@ -1,0 +1,26 @@
+portfolio_id: PORT-DP-001
+record_kind: synthetic_workflow_example
+stage: candidate
+admission_status: not_admitted
+reason: 维护者代拟首轮，真实用户独立性门不成立
+scenario_type: synthetic
+target_direction: DIR-DATA-PRIVACY
+task_ref: TASK-PRIV-002
+source_training_refs: []
+validation_ref: null
+public_version_ref: null
+user_contribution: null
+ai_assistance: 全流程为维护者侧代拟与复核演练
+proof_scope:
+  can_prove:
+    - dp-001 案例包的 K→L→M 演练路径可运行
+  cannot_prove:
+    - 真实用户独立完成训练
+    - 真实用户作品通过验收
+    - 真实承办数据合规项目
+    - 真实应对监管检查
+limitations:
+  - 此文件是字段结构演示，不是职业档案 PORT 入库记录
+  - 法律专业内容专项复核待完成
+  - 不进入简历或任何对外材料
+created: '2026-09-29'

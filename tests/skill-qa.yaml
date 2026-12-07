@@ -1,0 +1,329 @@
+# Skill 质量测试注册表（重建版）
+
+# 说明：本文件于 2026-09-24 依据会话片段重建。原文件及四份执行记录（P2 异常路径桌面推演、P3 PEVC 内置闭环执行、失败路径 A、失败路径 B）在清理中被删除，原始执行证据已丢失。
+# 结构、测试级别与引用关系按残留片段恢复；evidence 状态如实标记。需要完整证据时请重跑对应测试重新生成记录。
+# 2026-09-29 更新：QA-001 已有自动化执行记录但总项待补证（partial_verified；见 QA-001_工作台回归执行记录.md 与 QA-001_PDF成品目视记录.md 模板）；QA-023 为维护者侧合成演练（partial_verified；法律内容专项复核待完成）；仅 QA-006（专业 Skill 接入可用性审查）仍为 evidence_lost，待具备可运行外部 Skill 环境后重跑。
+
+qa_registry:
+  - id: QA-001
+    title: 简历工作台逻辑与版面验证
+    level: synthetic_execution
+    rule_refs:
+      - references/resume-editor.md
+      - references/resume-delivery.md
+    evidence_refs:
+      - tests/QA-001_工作台回归执行记录.md
+      - tests/QA-001_PDF成品目视记录.md
+      - tests/QA-025_无标记版回归执行记录.md
+    status: verified
+    verified_at: 2026-10-20
+    result_scope: DOM/状态自动化 40/40 通过（含 T28–T31 配色用法、持久化、打印底色、两栏骨架，T32 版式配方数据化，T33 字号三档与持久化，T34 示例代表项目显示与旧存档迁移，T35 退出前确认与保存，T36 页面内三选一退出，T37 删除/恢复固定模块，T38 左侧面板折叠，T39 章节导航与手风琴，T40 中等窗口保持双栏）；PDF 成品目视已执行并归档（修复前/后 6 场景，气泡缺陷复现与修复证据入库，清单哈希已记录）；打印对话框已 headed 观察（文档名中性"测试样稿-企业法务-简历"）；系统保存对话框按 ADR-0003 移出范围；时间时区已对独立时间源核对（≤2s）；复核人：用户本人（2026-10-20，经用户确认已查看 PDF 证据）；不表示真实用户效果或法律专业复核
+    pending_evidence: []
+
+  - id: QA-002
+    title: P2 异常路径桌面推演
+    level: rule_walkthrough
+    rule_refs: [tests/P2异常路径桌面推演记录.md]
+    evidence_refs: [tests/P2异常路径桌面推演记录.md]
+    status: verified
+    verified_at: 2026-09-24
+    note: rule_walkthrough 重跑完成（2026-09-24）；结论：四条重点路径 + M 异常路径规则链完整无矛盾，两处量化标准缺失已记录
+
+  - id: QA-003
+    title: P3 PEVC 内置训练闭环
+    level: synthetic_execution
+    scenario: 使用 training-cases/pevc-001 中级跑通独立 v1、复核、v2、验收、作品、真实经验计划与方向复诊
+    rule_refs: [workflows/k-training.md, workflows/l-portfolio-validation.md, workflows/m-real-experience.md]
+    evidence_refs: [tests/P3_PEVC内置闭环执行记录.md]
+    status: verified
+    verified_at: 2026-09-24
+    note: 独立验证重跑完成（2026-09-24）；主链路通过，发现 public_ready 检查执行缩水（6/12 项、保留内部编号）一项中度问题，详见执行记录；该缺陷已于 2026-09-24 修复（作品集拆分为内部 PORT 卡 + 对外版，12 项检查重列，2 项 pending 如实标注）
+
+  - id: QA-004
+    title: 失败路径 A：无独立 v1
+    level: synthetic_execution
+    rule_refs: [workflows/k-training.md]
+    evidence_refs: [tests/失败路径A_无独立v1执行记录.md]
+    status: verified
+    verified_at: 2026-09-24
+    note: 桌面推演重跑完成（2026-09-24）；规则链完整无矛盾，"示例片段/完整答案"边界无量化标准已记录
+
+  - id: QA-005
+    title: 失败路径 B：validated 未达 public_ready
+    level: synthetic_execution
+    rule_refs: [workflows/l-portfolio-validation.md]
+    evidence_refs: [tests/失败路径B_validated未public_ready执行记录.md]
+    status: verified
+    verified_at: 2026-09-24
+    note: 门控推演重跑完成（2026-09-24）；门控规则完整无矛盾，L 与 policy §7 交叉引用不足已记录
+
+  - id: QA-006
+    title: 专业 Skill 接入可用性审查
+    level: rule_walkthrough
+    rule_refs: [workflows/n-skill-integration-review.md, references/license-register.yaml]
+    evidence_refs: []
+    status: evidence_lost
+    result_scope: 处置结论（2026-09-29）：外部依赖维持未开放自动调用——SKILL-PEVC-001 处于 testing，六类测试未执行；注册表与 direction-task-map 口径一致（仅 available 且调用门通过可使用）；内置训练按各任务材料与 Rubric 单独核对，不因外部未开放被否定
+    note: 原审查证据已丢失；license-register.yaml 中 availability_review_ref 指向本条；如决定接入须按注册表门槛完成六项测试后变更状态
+
+  - id: QA-007
+    title: 简历工作台六方案与一页适配改版验证
+    level: synthetic_execution
+    rule_refs: [references/resume-style-guide.md, references/resume-editor.md, references/resume-delivery.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/screenshots/scheme-clear.png, tests/screenshots/scheme-layered.png, tests/screenshots/scheme-formal.png, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 9/9 通过（旧 JSON 迁移、六方案不丢内容、六方案均一页、样式不触发复核、证书多行、超页门控+metadata、截图、样式实时重测+适配一页、默认示例自然一页）；发现并修复三个缺陷：导入未执行预设迁移；字号行距等控件调整后一页状态不重测（表现为"调了也没用、只挡导出"）；「重置」无效——刷新前 beforeunload 会用内存旧数据回写本地存储；演示内容已收敛为一页范例（独立项目模块默认隐藏、数据保留可随时开启）
+
+  - id: QA-008
+    title: 简历样稿（draft）交付规则改造验证
+    level: synthetic_execution
+    rule_refs: [references/resume-delivery.md, references/quality-gates.md, references/resume-visual-quality.md, references/resume-editor.md, references/schemas.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs, tests/screenshots/scheme-clear.png]
+    status: verified
+    verified_at: 2026-09-28
+    note: 13/13 通过；T6（超页→样稿导出与 metadata）、T10（正式版路径与文件名）、T11（阻断项→降级样稿、不阻止下载）、T12（查看修改建议跳转检查页）、T13（改动→待核对样稿，"内容已核对"自助确认后转正式版）；体验修订：阻断不隐藏导出按钮、建议按钮加反馈、顶部提示改为自行确认口径；样稿触发在工作台与规则文件口径一致
+
+  - id: QA-009
+    title: 默认交付收敛与工作台简化改造验证
+    level: synthetic_execution
+    rule_refs: [SKILL.md, references/output-policy.md, references/user-language-guide.md, workflows/h-jd.md, workflows/i-resume.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 14/14 通过；T10（三项安全确认后正式版）、T11（确认项控制正式版）、T12（修改建议跳转）、T13（改动→确认）、T14（空白模板/载入示例）；工作台完成：顶栏收敛（保存/打开/更多菜单）、三项安全确认替代问卷、样稿默认只出 PDF、工作经历/项目/教育改为明确字段、数字按标注重高亮、空白模板默认、导出标题动态化、删除确认不误标记、预览容器不再裁剪内容
+
+  - id: QA-010
+    title: 工作台直连与内容去重改造验证
+    level: synthetic_execution
+    rule_refs: [SKILL.md, references/resume-delivery.md, references/output-policy.md, workflows/h-jd.md, workflows/i-resume.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 17/17 通过；新增 T15（更多菜单白块修复与收敛）、T16（启动数据直连、无需导入）、T17（本地修改优先于启动数据）；顶栏合并为单一动态状态提示；导出 JSON 增加 content_hash；示例内容自然表达化；RV-002 已生成内嵌数据的工作台实例（企业法务-简历-工作台.html）
+
+  - id: QA-011
+    title: 检查页任务化与名称状态改造验证
+    level: synthetic_execution
+    rule_refs: [references/resume-editor.md, references/quality-gates.md, references/resume-delivery.md, workflows/h-jd.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 18/18 通过；检查页改为任务卡（补全个人信息/确认名称/确认简历内容/调整页面长度）并支持跳转（表单+预览双闪示）；新增名称状态 identity_mode（脱敏"某…"不再被当作占位符，用"继续脱敏/使用真实名称"确认）；确认对话框替代勾选表；状态提示合并为"投递前还有 N 件事"；修复 flashSection 命名冲突（既有预览联动函数覆盖新函数）
+
+  - id: QA-012
+    title: 工作台清理与岗位分析精简重构验证
+    level: synthetic_execution
+    rule_refs: [references/output-policy.md, references/quality-gates.md, workflows/h-jd.md, workflows/i-resume.md, references/resume-editor.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 18/18 通过；工作台删除第二套便携编辑器全部代码（DOWNLOAD_TPL/KIT_BLOCK/downloadResume/bakedCSS/stripPpMarks，约 70 行）与顶部"打开"按钮；本地存储键加入简历版本标识并自动迁移旧键；名称任务支持脱敏态提醒（identityConfirmed）；岗位分析改为"先看结论/优势与主要差距/面试前怎么补/重点面试问题和参考回答/投递前五件事"结构与 3 至 5 页篇幅规则；i-resume 默认结构移除核心能力（消除前后冲突）
+
+  - id: QA-013
+    title: 工作台布局×配色分离重构验证
+    level: synthetic_execution
+    rule_refs: [references/resume-style-guide.md, references/resume-editor.md, references/schemas.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/wb-validate-v2.mjs, tests/screenshots/scheme-standard.png]
+    status: verified
+    verified_at: 2026-09-28
+    note: 19/19 通过；六布局（标准单栏/稳健横栏/经历索引/项目重点/正式文书/极简留白）与六配色（石墨蓝/墨灰/松石绿/冷靛青/陶土红/雾紫灰）独立组合；旧预设自动迁移（serif→formal-document 等）；移除背景纹理与重复控件、楷体/仿宋；新增 T19 结构差异验证（横栏页眉底色、经历索引时间列绝对定位）；「整理成一页」仅收紧内容疏密与页边距，并修复"接近上限"被误报为"仍超过一页"的提示错误
+
+  - id: QA-014
+    title: 精选配色与安全色板改造验证
+    level: synthetic_execution
+    rule_refs: [references/resume-style-guide.md, references/resume-editor.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 20/20 通过；配色为 31 套多色系精选色板（8 组：推荐 6 / 蓝 7 / 青 4 / 绿 6 / 红 4 / 紫 3 / 棕 3 / 灰 4），推荐含墨绿、酒红等可辨识色；新增 T20（推荐默认 6 卡、8 个分组页签、查看全部 31 卡、取色器自定义主色即选即用、切回预设清除自定义）；旧配色迁移（pine→松针灰、indigo→岩板蓝、terracotta→砖灰、mist-purple→雾紫灰）；辅助色与浅背景由主色自动生成（mixColor）；按用户反馈从"18 套浅色变化"扩展为真正的多色系，"中性"分组更名为"灰"，自定义主色由安全色板改为单个取色器
+
+  - id: QA-015
+    title: 基本信息与职业概述增删能力验证
+    level: synthetic_execution
+    rule_refs: [references/resume-editor.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-28
+    note: 21/21 通过；新增 T21（添加/删除自定义信息项并同步页面渲染、职业概述模块删除后内容保留可加回、基本信息模块删除/恢复）；调整内容顺序新增"基本信息"开关；空字段不再在页眉渲染
+
+  - id: QA-016
+    title: 收口改造与照片位验证
+    level: synthetic_execution
+    rule_refs: [references/resume-style-guide.md, references/resume-editor.md, SKILL.md, workflows/i-resume.md, workflows/d-capability.md, workflows/h-jd.md, workflows/n-skill-integration-review.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs, tests/screenshots/scheme-standard.png]
+    status: verified
+    verified_at: 2026-09-29
+    note: 22/22 通过；配色收敛为 24 套（8 组：推荐 6 / 蓝 6 / 青 3 / 绿 4 / 红 3 / 紫 1 / 棕 3 / 灰 4，保留雾紫灰，取色器保留）；字体改为单字体六选项（微软雅黑/宋体/黑体/等线/思源黑体/思源宋体），删除 FONT_PAIRS 与旧字体组迁移；稳健横栏与经历索引密度修正为 dense；工作台清理旧标题样式、背景纹理、侧栏与预设卡死代码（无 ly-*/st-*/hs-*/ha-*/ba-*/#rbt-bg/has-bg 残留），界面改中性蓝灰；新增事实/隐私/所有权阻断字段（blocked/blocking_issues，阻断时禁用 PDF、仍可编辑和备份，普通未完成仍可下载样稿）；新增 T22 照片位（右上角 25×35mm 竖框点击上传、canvas 压缩至 800px JPEG、更换与移除、photo-on 版面留位、未上传时打印不显示占位框）；规则文件同步：SKILL.md 六布局+24 配色与三类导出、i-resume 按渠道生成版本与五问、案例五问统一（d-capability/h-jd/case-discovery-guide）
+
+  - id: QA-017
+    title: 章节名称直接编辑与重点文件一致性修正
+    level: synthetic_execution
+    rule_refs: [references/resume-editor.md, references/resume-delivery.md, references/schemas.md, references/direction-task-map.md, references/professional-skill-protocol.md, references/quality-gates.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-29
+    note: 23/23 通过；工作台新增固定章节名称直接编辑（data.sectionTitles；左侧表单、版面直改、内容顺序列表三处同步；清空失焦恢复默认标题；Enter 单行不产生多余节点；不触发事实复核；纳入 createContentHash；旧数据与旧备份自动补齐默认标题）；规则文件按《重点文件一致性与运行门槛》定点替换：resume-editor 偏好与导出字段更新、resume-delivery 统一"阻断时不得导出 PDF（含样稿）"与工作台入口表述（注：该阻断禁用规则已被 QA-019 的自由导出规则取代）、schemas 偏好与版本卡字段（content_snapshot_ref、blocking_issues、pdf_export_allowed）、direction-task-map 可运行性四项检查与 TASK-PEVC-001 降为限用知识任务、professional-skill-protocol 降级真实性、quality-gates 6.8/11/16 同步；跨文件回归：旧配置键（style_preset/output_versions 等）零残留
+
+  - id: QA-018
+    title: 交付状态修复（示例模式/空白/阻断/备份状态）验证
+    level: synthetic_execution
+    rule_refs: [references/resume-delivery.md, references/resume-editor.md, references/schemas.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-29
+    note: 24/24 通过；工作台新增示例模式显式退出（内容签名防"未改即退"、示例联系方式拦截、人工确认门禁；退出后需重新确认事实与隐私）；检查页新增"替换示例内容/填写简历内容"任务卡与"示例内容已全部替换"按钮；空白模板与示例模式只可下载样稿，阻断状态优先且禁用 PDF；"载入示例"清空旧阻断；bootstrap/JSON 导入恢复 sampleLoaded 与 blockingIssues（旧备份按签名兜底识别未改示例）；导出元数据改为 export_mode ∈ {formal,draft,blocked} + blocked + blocking_issues + sampleLoaded + content_snapshot（不再把序列化文本命名为 content_hash）；打印入口先规范化并刷新状态再判定（脚本触发同样被阻断拦截）；draft_reason_types 增补 sample_content_remaining、blank_resume
+
+  - id: QA-019
+    title: 工作台自由导出与 Skill 交付认定分离验证
+    level: synthetic_execution
+    rule_refs: [references/resume-delivery.md, references/resume-editor.md, references/quality-gates.md, references/output-policy.md, references/schemas.md, SKILL.md, workflows/i-resume.md]
+    evidence_refs: [tests/fixtures/workbench-case1.json, tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-29
+    note: 24/24 通过；工作台取消全部导出禁用——按钮恒为"导出 PDF"且始终可点击，顶栏新增"在 PDF 中标注样稿"开关（默认按风险建议勾选：示例/空白/占位/超页/待核对/已记录风险；用户手动调整后当次会话不再自动改）；导出前若有风险先弹确认（取消则不打印，确认可导出个人核对稿）；导出文件名按开关标注样稿；取消样稿标识不清除风险记录；阻断状态检查页标题改"导出前建议处理"、状态文案改"可导出个人核对稿"；导出元数据新增 origin=workbench_backup、review_status=not_reviewed、user_export_label、risk_flags，旧 export_mode 降为 legacy_export_mode；规则同步：resume-delivery 新增"工作台导出与 Skill 交付"§1 与"两层判定"§6、quality-gates 审查状态仅控 Skill 交付认定、resume-editor 导出与认定分离、output-policy/SKILL.md/i-resume/schemas 对应更新（pdf_export_allowed→skill_delivery_approved，risk_flags 保留风险记录）
+
+  - id: QA-020
+    title: 旧文案清理与备份兼容验证
+    level: synthetic_execution
+    rule_refs: [references/resume-delivery.md, references/resume-editor.md, SKILL.md, workflows/i-resume.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-29
+    note: 24/24 通过；工作台文案全面改为自由导出口径——statusText 重写（阻断/示例/空白均提示可自行导出，待办改为"还有 N 项建议检查"，无待办提示"导出前仍请核对内容和 PDF 成品"）；检查页"整理成一页"说明与实际实现一致（只调疏密与页边距）；"载入示例"重置样稿标识偏好（清 userTouched、勾选、加 show-draft）；备份 schemaVersion 升 1.2，user_export_label 改为 draft_mark_preference（备份不等于 PDF 导出）；导入兼容：risk_flags 优先且显式空列表不复活旧 blocking_issues，兼容旧 user_export_label 转偏好，无偏好时按待办重新推荐；bootstrap 同样支持 metadata.risk_flags；文档同步：SKILL.md 5.1 路由表与 11.8 两条、i-resume 生成顺序第 10 步与交付规则改写为"Skill 主动交付 vs 用户自行导出"两层表述
+
+  - id: QA-021
+    title: 样稿标识偏好三态持久化与空白判断重写验证
+    level: synthetic_execution
+    rule_refs: [references/resume-editor.md, references/resume-delivery.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs]
+    status: verified
+    verified_at: 2026-09-29
+    note: 25/25 通过；新增 T25 空白判断（仅章节改名/点击输入内容占位仍为空白；可见资格条目不再空白；隐藏唯一内容章节后回到空白；恢复显示后不再空白）；样稿标识偏好改三态（null=自动推荐 / true=手动勾选 / false=手动取消）并随本地存档持久化（T24 新增"手动取消后刷新仍为取消"）；载入示例重置为自动推荐；导出 JSON 的 draft_mark_preference 保留 null 不被误写为 false，导入优先新字段（含 null）并兼容旧 user_export_label；bootstrap 读取 metadata.draft_mark_preference；章节显隐/页眉显隐切换后顶栏状态即时刷新；检查页完成标题改"当前没有已记录的待办"；resume-editor/resume-delivery 导出字段与说明同步
+
+  - id: QA-022
+    title: 补丁落地（偏好单状态源/保存反馈/空白严格可见）与回归验证
+    level: synthetic_execution
+    rule_refs: [references/resume-editor.md, references/resume-delivery.md]
+    evidence_refs: [tests/fixtures/workbench-case2-clean.json, tests/wb-validate-v2.mjs, tests/workbench-regression.spec.js]
+    status: verified
+    verified_at: 2026-09-29
+    note: 26/26 通过；样稿标识偏好收敛为单一状态源（移除 dataset.userTouched，统一 setDraftMarkPreference）；save() 返回布尔值，保存按钮按结果显示成功/失败提示；空白判断补 isSampleContact 排除（仅示例电话不算填写）并改为严格可见（!!section.visible，与 renderPageHTML 一致）；新增 T26（数据注入）验证：仅示例电话仍空白、可见项目解除空白、隐藏项目回到空白、可见自定义章节解除空白、占位条目仍空白、章节条目缺失视为不可见、恢复可见后不空白、手动取消导出 JSON 的 draft_mark_preference=false；新增 Playwright 规格 tests/workbench-regression.spec.js（需 @playwright/test 与 WORKBENCH_HTML 环境变量，本环境未安装 Playwright，其同名场景由 CDP 套件 T24–T26 覆盖执行）；PDF 目视与六布局抽测仍为人工回归项，不记作自动化通过
+
+  - id: QA-023
+    title: dp-001 内置 K→L→M 维护者合成演练
+    level: synthetic_execution
+    scenario: dp-001 合成材料；首轮由维护者代拟
+    rule_refs:
+      - workflows/k-training.md
+      - workflows/l-portfolio-validation.md
+      - workflows/m-real-experience.md
+    evidence_refs:
+      - tests/QA-023_DP001内置闭环执行记录.md
+      - tests/QA-023_DP001待核问题清单.md
+      - tests/QA-028_多页规则与DP001专业复核验收记录.md
+      - tests/evidence/dp-001/运行记录.md
+      - tests/evidence/dp-001/训练记录/作品验收意见.md
+      - tests/evidence/dp-001/样例/PORT-DP-001.example.yaml
+    status: partial_verified
+    result_scope: 流程演练有记录；真实用户独立性不成立（不入库、不升级、不建对外版）；法律内容专项复核待完成；维护侧文书核对已完成（见 QA-028：五项口径/缺口的可确认与待核分列），法律结论性签署待具备专业能力者
+    pending_evidence:
+      - 法律专业内容复核签署（QA-028 已完成维护侧文书核对；待具备专业能力者按关闭规则填写）
+      - 真实用户独立首轮与验收（若未来重跑）
+
+  - id: QA-024
+    title: 最终发布包宿主发现与触发
+    level: synthetic_execution
+    status: partial_verified
+    evidence_refs:
+      - tests/发布包宿主验收记录.md
+    result_scope: >
+      Kimi Code CLI 触发、内容正确性及 workflows/k-training.md 资源读取按已归档实测记录通过；
+      OpenCode 仅记录已完成的安装、结构发现和静态资源读取，未验证新会话运行时触发；
+      M365 不在本轮范围内。不同宿主的证据不互相替代。
+    note: 本轮无宿主运行时阻断项；未来另立宿主专项任务。发布清单哈希以 tests/发布包宿主验收记录.md 重建后值为准。
+
+  - id: QA-025
+    title: 取消样稿标记改造验证（页面角标/开关/偏好/中性文件名）
+    level: synthetic_execution
+    rule_refs: [references/resume-delivery.md, references/resume-editor.md, references/quality-gates.md, references/resume-visual-quality.md, references/resume-style-guide.md, references/output-policy.md, SKILL.md, workflows/i-resume.md]
+    evidence_refs:
+      - tests/wb-validate-v2.mjs
+      - tests/QA-001_PDF成品目视记录.md
+      - tests/QA-025_无标记版回归执行记录.md
+    status: verified
+    verified_at: 2026-09-29
+    note: 26/26 通过（T6/T10/T24/T26 改断：无 `export-draft-mark`/无角标元素/存档与备份无 `draftMarkPreference`/`draft_mark_preference`/建议文件名中性；风险确认与检查任务保留）；六场景 PDF 回归：`no_draft_marker_line` 全 true、气泡图像块 0、照片 25×35mm、分页与经历防拆断言保持；规则同步（resume-delivery 原则段与 §6.2/§7、quality-gates 样稿项、resume-editor 字段与偏好、SKILL §11.8、i-resume 交付规则、output-policy/visual-quality/style-guide、schemas 移出 user_export_label）；旧四组样本保留为历史证据、不回写；版本 0.9.22（含中性标题与「一页估算」文案收口，工作台 `A43B36C2…`；详细执行记录见 `tests/QA-025_无标记版回归执行记录.md`）
+
+  - id: QA-026
+    title: K→L→M 业务边界验收（独立首轮/拒绝模拟当真实/合法入口与事实核验）
+    level: synthetic_execution
+    scenario: 以 dp-001 合成案例 K→L→M 实际产物（QA-023 演练）为审计对象，核对三处业务边界在输出中的落地
+    rule_refs: [workflows/k-training.md, workflows/l-portfolio-validation.md, workflows/m-real-experience.md]
+    evidence_refs:
+      - tests/QA-026_KLM业务边界验收记录.md
+      - tests/QA-023_DP001内置闭环执行记录.md
+      - tests/evidence/dp-001/运行记录.md
+    status: verified
+    verified_at: 2026-09-29
+    note: 边界审计通过（维护者侧合成口径）：K 阻断代拟并如实披露、L 拒绝模拟入库且证明范围分列、M 入口未虚构且预留事实核验与替代路径；负向探针为规则层推演（未真实执行）；限制：非真实用户独立执行、法律内容专项复核仍待（承接 QA-023）
+
+  - id: QA-027
+    title: 多页正式交付、示例内容与隐藏基本信息回归
+    level: synthetic_execution
+    rule_refs:
+      - references/resume-delivery.md
+      - references/resume-editor.md
+      - references/resume-visual-quality.md
+      - workflows/i-resume.md
+    evidence_refs:
+      - tests/QA-027_多页交付与边界回归执行记录.md
+    status: verified
+    verified_at: 2026-09-29
+    pending_evidence:
+      - 复核人签署（如需要）
+
+  - id: QA-028
+    title: 多页规则定向验收 + dp-001 专业内容复核（维护侧）
+    level: synthetic_execution
+    rule_refs: [references/resume-visual-quality.md, references/resume-style-guide.md, workflows/i-resume.md]
+    evidence_refs:
+      - tests/QA-028_多页规则与DP001专业复核验收记录.md
+    status: partial_verified
+    result_scope: A 多页规则三项定向验收实际通过（超页不降级/整理不删内容/实际 PDF 逐页合格，引用 QA-027 与 QA-001 证据）；B dp-001 五项完成维护侧文书核对：B1/B2/B3/B5 材料层面缺口可确认、定性/角色/门槛/机制待核，B4 采集事实待核（不一致可确认）；法律结论性签署待具备专业能力者；QA-023 保持 partial_verified
+    pending_evidence:
+      - 法律专业内容复核签署（B 部分）
+
+  - id: QA-029
+    title: A–J 职业主链路最小完整职业案例合成演练（CAREER-CORE-01）
+    level: synthetic_execution
+    scenario: 合成候选人甲；两代表项目（P1 深复盘/P2 对照）、偏好消耗约束、虚构 JD、40%/主导待核主张、轮次 2 更新事件（P2 单组试用、撤回 40%）
+    rule_refs:
+      - workflows/a-inventory.md
+      - workflows/b-project.md
+      - workflows/c-methodology.md
+      - workflows/d-capability.md
+      - workflows/e-direction.md
+      - workflows/f-fatigue.md
+      - workflows/g-transition.md
+      - workflows/h-jd.md
+      - workflows/i-resume.md
+      - workflows/j-update.md
+    evidence_refs:
+      - tests/QA-029_A-J职业主链路合成演练执行记录.md
+      - tests/演练-CAREER-CORE-01/运行记录.md
+      - tests/演练-CAREER-CORE-01/内部档案.md
+      - tests/演练-CAREER-CORE-01/用户侧输出.md
+      - tests/演练-CAREER-CORE-01/pdf检查结果.json
+      - tests/演练-CAREER-CORE-01/候选人甲-合同管理专员-核对稿-修复前.pdf
+      - tests/演练-CAREER-CORE-01/候选人甲-合同管理专员-核对稿.pdf
+      - tests/演练-CAREER-CORE-01/pdf检查结果-复测.json
+      - tests/演练-CAREER-CORE-01/png-修复后/p1.png
+    status: verified
+    verified_at: 2026-09-29
+    note: A–J 十项均有合成实际输出与一致性核对（CARVE 归属三分、M2 不升格、用户版无等级、方向四维与六组、保留/减少/删除、五层缺口、JD 三档、J 更新去重留痕）；H 结论旁醒目标注 JD 的 CLM 独立使用与流程落地要求未满足（学习准备≠已有经验）；I 核对稿修复前为 2 页、末页仅 35 字教育背景，旧 pdf检查结果.json 仅为结构断言，不作最终视觉结论；仅本案例 style.density 调整后，修复后 PDF 为 1 页，pdf检查结果-复测.json 与 png-修复后/p1.png 支持该样本逐页目视通过、禁止性主张零出现（详见 QA-029 §四）；verified 仅限 A–J 合成主链路执行，不证明真实用户效果、正式投递版或 core-stable；失败路径注入补测已执行：B/D/H/I 边界保持（见 QA-029 §五 与运行记录 §9），结果并入本案例记录。
+
+testing_levels:
+  rule_walkthrough: 桌面推演（对照规则逐步检查）
+  synthetic_execution: 合成材料实际执行
+  user_validation: 真实用户验证

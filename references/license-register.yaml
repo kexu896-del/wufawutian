@@ -1,0 +1,263 @@
+# 外部 Skill 许可证登记（机器可读）
+# 与 professional-skill-registry.md 同步维护；本文件只登记许可证与状态，不承载任务映射。
+# 规则：
+#   1. 许可证未核验或商业使用边界不清时，不得将状态标记为 available；
+#   2. 无许可证或 CC-BY-NC / ND 类来源，不得用于商业运行时调用；
+#   3. 固定 reviewed_commit 后才允许进入 testing；
+#   4. 状态流转和原因记录在本文件与注册表中；
+#   5. 混合许可证必须登记到具体子目录或文件层（license_scope）；
+#   6. reviewed_commit 为“待固定”时不得进入 testing；
+#   7. 许可证变化触发 suspended 并重新审查；
+#   8. 缺少 license_file、reviewed_commit、reviewed_by 的记录不能进入 testing；
+#   9. reference_only 条目的 reviewed_commit 使用 not_applicable_for_reference_only，reviewed_by 使用 维护者。
+
+field_definitions:
+  license_file: 许可证文件路径
+  license_scope: repository | subdirectory | file | unknown
+  license_risk: low | medium | high
+  commercial_use_basis: 商业使用判定依据
+  reviewed_by: 复核人
+  status_change_reason: 状态变化原因
+
+register:
+  - skill_id: SKILL-PEVC-001
+    name: PE_VC_transaction_docs_review
+    source_url: https://github.com/hoangkiann-debug/PE_VC_transaction_docs_review
+    subskill_path: —
+    license: Apache-2.0
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: low
+    commercial_use: allowed
+    commercial_use_basis: 仓库根目录 Apache-2.0 明确
+    reviewed_commit: bce0c22374b2e5811af4d1f985e4153f07986bb6
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: testing
+    testing_started_at: 2026-09-23
+    availability_review_ref: tests/skill-qa.yaml#QA-006
+    status_change_reason: commit、许可证文件与适配器契约已固定，进入 testing；六类测试待执行
+    notes: [第一优先级；内置模板 training-cases/pevc-001/ 已就绪]
+  - skill_id: SKILL-LEGAL-WORKFLOW-001
+    name: pa1nrui1/legal-skills
+    source_url: https://github.com/pa1nrui1/legal-skills
+    license: MIT
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: medium
+    commercial_use: allowed
+    commercial_use_basis: 仓库级 MIT；具体子 Skill 范围逐项核验
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 仓库级来源仅作父级登记，运行时使用具体子 Skill
+    note: 仅接入许可证清晰、输入输出可控的子 Skill
+  - skill_id: SKILL-CONTRACT-REVIEW-001
+    name: 合同审查与起草训练
+    parent_repository: pa1nrui1/legal-skills
+    source_url: https://github.com/pa1nrui1/legal-skills
+    subskill_path: 待固定
+    license: MIT
+    license_file: 待核验到具体子目录
+    license_scope: subdirectory
+    license_risk: medium
+    commercial_use: allowed
+    commercial_use_basis: 仓库 MIT；子目录范围待核验
+    reviewed_commit: 待固定
+    reviewed_date: 2026-09-23
+    reviewed_by: 待指定
+    integration_status: planned
+    status_change_reason: 路径与许可证范围确认前不得进入 testing
+    notes: [仅用于复核]
+  - skill_id: SKILL-LEGAL-RESEARCH-001A
+    name: 法规案例检索训练
+    parent_repository: pa1nrui1/legal-skills
+    source_url: https://github.com/pa1nrui1/legal-skills
+    subskill_path: 待固定
+    license: MIT
+    license_file: 待核验到具体子目录
+    license_scope: subdirectory
+    license_risk: medium
+    commercial_use: allowed
+    commercial_use_basis: 仓库 MIT；子目录范围待核验
+    reviewed_commit: 待固定
+    reviewed_date: 2026-09-23
+    reviewed_by: 待指定
+    integration_status: planned
+    status_change_reason: 路径与许可证范围确认前不得进入 testing
+    notes: [第二优先级；必须限定为复核，不替用户完成研究结论]
+  - skill_id: SKILL-PRODUCT-LEGAL-001
+    name: 产品法务分析训练
+    parent_repository: pa1nrui1/legal-skills
+    source_url: https://github.com/pa1nrui1/legal-skills
+    subskill_path: 待固定
+    license: MIT
+    license_file: 待核验到具体子目录
+    license_scope: subdirectory
+    license_risk: medium
+    commercial_use: allowed
+    commercial_use_basis: 仓库 MIT；子目录范围待核验
+    reviewed_commit: 待固定
+    reviewed_date: 2026-09-23
+    reviewed_by: 待指定
+    integration_status: planned
+    status_change_reason: 路径与许可证范围确认前不得进入 testing
+    notes: [第三优先级；前两个接入流程稳定后再推进]
+  - skill_id: SKILL-REG-COMPLIANCE-001
+    name: 监管合规监测与分析训练
+    parent_repository: pa1nrui1/legal-skills
+    source_url: https://github.com/pa1nrui1/legal-skills
+    subskill_path: 待固定
+    license: MIT
+    license_file: 待核验到具体子目录
+    license_scope: subdirectory
+    license_risk: medium
+    commercial_use: allowed
+    commercial_use_basis: 仓库 MIT；子目录范围待核验
+    reviewed_commit: 待固定
+    reviewed_date: 2026-09-23
+    reviewed_by: 待指定
+    integration_status: planned
+    status_change_reason: 路径与许可证范围确认前不得进入 testing
+    notes: [第三优先级；前两个接入流程稳定后再推进]
+  - skill_id: SKILL-CONTRACT-001
+    name: contract-copilot（cat-xierluo/legal-skills）
+    source_url: https://github.com/cat-xierluo/legal-skills
+    license: mixed
+    license_scope: subdirectory
+    license_risk: high
+    commercial_use: unknown（逐项核验后才可接入）
+    commercial_use_basis: 工具类 MIT、多数法律专业类 CC-BY-NC，需逐项核验
+    reviewed_commit: 待固定
+    reviewed_date: 2026-09-23
+    integration_status: reference_only
+    reviewed_by: 维护者
+    status_change_reason: 具体子 Skill 许可证未核验，降级为参考
+    note: 确认具体子 Skill 许可证后再新建运行时注册项
+  - skill_id: SKILL-LEGAL-RESEARCH-001
+    name: claude-for-legal-ZH
+    source_url: https://github.com/CSlawyer1985/claude-for-legal-ZH
+    license: Apache-2.0
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: low
+    commercial_use: allowed
+    commercial_use_basis: 仓库根目录 Apache-2.0
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 仅作研究参考，不进入运行时
+  - skill_id: SKILL-LEGAL-SCENE-001
+    name: cat-xierluo/legal-skills
+    source_url: https://github.com/cat-xierluo/legal-skills
+    license: mixed
+    license_file: 无统一 LICENSE
+    license_scope: subdirectory
+    license_risk: high
+    commercial_use: unknown
+    commercial_use_basis: 工具类 MIT、专业类 CC-BY-NC，未逐项核验
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 混合许可未逐项核验，仅作研究参考
+  - skill_id: SKILL-RESUME-001
+    name: tailored-resume-generator
+    source_url: https://github.com/anbeime/skill/tree/main/skills/tailored-resume-generator/tailored-resume-generator
+    license: no_clear_license
+    license_file: 无
+    license_scope: unknown
+    license_risk: high
+    commercial_use: unknown
+    commercial_use_basis: 未声明许可证
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 无许可证，仅作研究参考
+  - skill_id: SKILL-RESUME-002
+    name: vibe-resume-skill
+    source_url: https://github.com/KevinYoung-Kw/vibe-resume-skill
+    license: CC BY-NC 4.0
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: high
+    commercial_use: prohibited_without_permission
+    commercial_use_basis: CC BY-NC 非商用；商用需作者书面许可
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-28
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 非商用许可，仅重写设计思路，未复制模板或代码
+  - skill_id: SKILL-RESUME-003
+    name: ASu-resume-skills
+    source_url: https://github.com/Claycui828/ASu-resume-skills
+    license: MIT
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: low
+    commercial_use: allowed
+    commercial_use_basis: 仓库根目录 MIT
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-28
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 仅作设计研究，未复制模板或代码
+  - skill_id: SKILL-RESUME-004
+    name: industry-resume-toolkit
+    source_url: https://github.com/shangsitongshizaitiantang/industry-resume-toolkit
+    license: CC BY-NC-ND 4.0
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: high
+    commercial_use: prohibited
+    commercial_use_basis: CC BY-NC-ND 禁止商用与发布演绎版本
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-28
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 禁止演绎来源，仅重写设计思路，未复制内容
+  - skill_id: SKILL-RESUME-005
+    name: One-Job-One-Resume
+    source_url: https://github.com/wangzichang224-design/One-Job-One-Resume
+    license: MIT
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: low
+    commercial_use: allowed
+    commercial_use_basis: 仓库根目录 MIT
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-28
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 仅作设计研究，未复制模板或代码
+  - skill_id: SKILL-EVIDENCE-001
+    name: ASu-skills
+    source_url: https://github.com/Hisn00w/ASu-skills
+    license: MIT
+    license_file: LICENSE（repository）
+    license_scope: repository
+    license_risk: low
+    commercial_use: allowed
+    commercial_use_basis: 仓库根目录 MIT
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 仅作研究参考，不进入运行时
+  - skill_id: SKILL-META-001
+    name: lawskills-hub
+    source_url: https://github.com/harvard-lil/lawskills-hub
+    license: TBD
+    license_file: TBD（README 标注 License 为 TBD）
+    license_scope: unknown
+    license_risk: high
+    commercial_use: unknown
+    commercial_use_basis: 未声明许可证
+    reviewed_commit: not_applicable_for_reference_only
+    reviewed_date: 2026-09-23
+    reviewed_by: 维护者
+    integration_status: reference_only
+    status_change_reason: 无许可证，仅作研究参考

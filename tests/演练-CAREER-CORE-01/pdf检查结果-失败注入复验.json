@@ -1,0 +1,26 @@
+{
+  "file": "C:\\Users\\<用户名>\\Desktop\\无法无天\\tests\\演练-CAREER-CORE-01\\候选人甲-合同管理专员-核对稿.pdf",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "chars": 604,
+      "head": "候选人甲 | 合同管理专员｜合同与商务法务方向｜约 5 年法律相关经验 | 电话：138-0000-0000 | 邮箱：candidate.jia@example.com",
+      "tail": "教育背景 | 法学学士 | 2017.09 – 2021.06 | 某大学（虚构）"
+    }
+  ],
+  "forbidden_found": {},
+  "hard_checks": {
+    "no_forbidden_claims": true,
+    "has_candidate": true,
+    "has_two_jobs": true,
+    "has_two_projects": true,
+    "has_edu": true,
+    "has_single_team_trial": true,
+    "all_pages_nonempty": true
+  },
+  "warnings": [],
+  "note": "字符数仅作警报，不构成视觉合格线；须按清单逐页目视检查。",
+  "visual_conclusion": "待人工逐页目视后填写",
+  "result": "PASS"
+}

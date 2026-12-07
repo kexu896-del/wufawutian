@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-23",
+  "brief": {
+    "roles": [
+      "法务",
+      "合同管理",
+      "合规"
+    ],
+    "city": "南京",
+    "salary_floor": "10K",
+    "window_days": 60
+  },
+  "channels": [
+    {
+      "name": "智联",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 0
+    },
+    {
+      "name": "猎聘",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 1
+    },
+    {
+      "name": "51job",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 1
+    },
+    {
+      "name": "公众号",
+      "status": "blocked",
+      "reason": "验证码/环境异常，正文与日期不可读",
+      "pages": 0,
+      "leads": 0
+    },
+    {
+      "name": "BOSS",
+      "status": "manual",
+      "reason": "薪资被图标遮挡，等用户截图",
+      "pages": 0,
+      "leads": 0
+    }
+  ],
+  "leads": [
+    {
+      "title": "合同管理专员",
+      "company": "某制造业公司",
+      "city": "南京",
+      "salary_text": "12-18K",
+      "salary_basis": "jd",
+      "source": "51job",
+      "source_url": "https://example.com/job/1",
+      "retrieved_at": "2026-11-23",
+      "posted_at": "unknown",
+      "posted_at_source": "none",
+      "date_verified_at": "2026-11-23",
+      "status": "live",
+      "job_category": "adjacent",
+      "law_basis": "法学、法律相关专业",
+      "evidence": "合同审查、合同台账",
+      "gaps": "招投标项目经验待确认",
+      "dupe_key": "某制造业公司|合同管理专员|南京"
+    }
+  ]
+}

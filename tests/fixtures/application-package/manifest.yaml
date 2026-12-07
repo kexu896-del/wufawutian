@@ -1,0 +1,18 @@
+schema: application-package/v2
+package_id: AP-20261020-example-legal
+created_at: 2026-10-20
+company: 某公司
+role: 法务专员
+status: submitted
+master_ref: 内部档案/职业档案.yaml
+master_version: v3
+jm_ref: JM-EX-001
+design_intent: design-intent.md
+review_status: PASS
+privacy: personal_only
+submitted_version: RV-EX-001
+resume_versions:
+  - id: RV-EX-001
+    file: resume_v1.md
+    based_on: master@v3
+    review_status: PASS

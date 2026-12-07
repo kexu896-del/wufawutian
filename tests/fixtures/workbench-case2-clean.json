@@ -1,0 +1,31 @@
+{
+  "metadata": { "schemaVersion": "1.0", "factSourceVersion": "职业档案.yaml（案例1·正式版样例）", "requiresFactReview": false },
+  "data": {
+    "meta": { "factSourceVersion": "职业档案.yaml（案例1·正式版样例）", "resumeVersion": "工作台验证-正式版路径" },
+    "info": { "name": "陈律明", "phone": "13812345678", "email": "chenlvming@mail.com", "city": "南京", "intent": "企业法务｜合同与争议方向｜6 年法律实务经验" },
+    "summary": "法学本科，法律硕士在读，法律职业资格 A 证；6 年以上法律实务经验，覆盖合同全流程与争议解决。",
+    "jobs": [
+      { "org": "华东科技有限公司", "title": "法务专员", "date": "2023.03 – 至今", "items": [
+        "负责各类合同起草审核与归档管理，累计四百余份；",
+        "独立处理劳动争议应诉、出庭及上诉全流程。"
+      ]},
+      { "org": "江苏明理律师事务所", "title": "专职律师", "date": "2019.07 – 2023.02", "items": ["独立代理民商事诉讼全流程，并为投资并购与破产重整项目提供法律支持。"] }
+    ],
+    "projects": [],
+    "edu": [
+      { "school": "南京大学", "major": "法律硕士（非全日制在读）", "date": "2025.09 – 2027.06" },
+      { "school": "南京师范大学", "major": "法学学士（全日制）", "date": "2015.09 – 2019.06" }
+    ],
+    "quals": ["法律职业资格 A 证", "CET-6（571 分）"],
+    "customs": [],
+    "nextId": 1,
+    "sections": [
+      { "key": "summary", "visible": true },
+      { "key": "jobs", "visible": true },
+      { "key": "projects", "visible": false },
+      { "key": "edu", "visible": true },
+      { "key": "quals", "visible": true }
+    ]
+  },
+  "style": { "presetId": "clear", "layout": "classic", "padPreset": "normal", "secStyle": "underline", "headStyle": "line", "numHl": true, "theme": "default", "customColor": "#1b3a5c", "fontIdx": 0, "fontScale": 1, "lineRatio": 0, "bg": "none", "bgPos": "full", "bgPrint": false, "headerAlign": "default", "bodyAlign": "default" }
+}
