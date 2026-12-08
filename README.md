@@ -81,4 +81,3 @@
 
 - 规则入口：[SKILL.md](SKILL.md)
 - 工作流示例：[a-inventory.md](workflows/a-inventory.md)
-- 维护与验收：见 `references/completion-and-maintenance.md`，普通用户不需要阅读。
