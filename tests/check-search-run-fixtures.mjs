@@ -7,7 +7,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checker = path.join(root, "tests", "check-search-run.mjs");
 const dir = path.join(root, "tests", "fixtures", "search-run");
 const valid = path.join(dir, "valid.json");
-const invalid = ["invalid-51job-no-date.json", "invalid-zhaopin-no-title.json", "invalid-wechat-old.json", "invalid-missing-channel.json"];
+const invalid = [
+  "invalid-51job-no-date.json",
+  "invalid-zhaopin-no-title.json",
+  "invalid-wechat-old.json",
+  "invalid-missing-channel.json",
+  "invalid-boss-manual-without-login.json",
+  "invalid-review-link-no-url.json"
+];
 const errors = [];
 
 const validRun = spawnSync(process.execPath, [checker, valid], { stdio: "ignore" });

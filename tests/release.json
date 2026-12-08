@@ -1,11 +1,11 @@
 {
-  "version": "0.9.84",
+  "version": "0.9.85",
   "status": "core-stable",
-  "skill_sha256": "2876149198C79EF23FF9A2CFC4FB0D2065BF75E0E763DDA423391AE2337B3780",
+  "skill_sha256": "EF957E2CEC6FFE847962153E111D72955366E2CCA14D5008E6638404AAB81289",
   "workbench_sha256": "78840FA959BC8776C930AD418600D501377463350C0957EC6022F4A258FE1EE6",
-  "package_files": 78,
+  "package_files": 79,
   "entry_lines": 140,
   "entry_limit": 150,
   "workbench_tests": "42/42",
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-08"
 }

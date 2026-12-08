@@ -29,6 +29,11 @@ if (!jd.includes("**输出契约**")) errors.push("job-search.md: output contrac
 if (!jd.includes("### 3.1 渠道字段适配")) errors.push("job-search.md: channel field adapter missing");
 if (!jd.includes("posted_at_source")) errors.push("job-search.md: posted_at_source missing");
 if (!jd.includes("search-run.json")) errors.push("job-search.md: search-run.json machine check missing");
+if (!jd.includes("review_links")) errors.push("job-search.md: review_links missing");
+if (!jd.includes("next_action")) errors.push("job-search.md: next_action missing");
+if (!jd.includes("open_login_page")) errors.push("job-search.md: BOSS login action missing");
+if (!workflow.includes("review_links")) errors.push("o-job-search.md: review_links missing");
+if (!workflow.includes("登录页")) errors.push("o-job-search.md: BOSS login page step missing");
 if (count(jd, "| 渠道 | 入口 | 登录 | 通过条件 | 未通过时 |") !== 1) {
   errors.push("job-search.md: channel table must be defined once");
 }

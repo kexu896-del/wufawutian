@@ -61,7 +61,7 @@ source: 简历 PDF + 用户口述
 | --- | --- | --- | --- | --- | --- | --- |
 | **智联移动版** | `m.zhaopin.com/sou/jl{城市ID}/kw{词}/p{页}` | 不需要 | 可用 | **主渠道** | 城市 ID 未全表 | 用 jl489 + 城市词，或站内切城市后读 URL |
 | 智联桌面版 | `www.zhaopin.com/jobs/?jl=&kw=` | 否，但字段被遮 | 可用 | 交叉核对 | 薪资 `**-**元`、地址打星、JD 尾部截断；`p` 参数无效 | 回移动版 |
-| BOSS 直聘 | `www.zhipin.com/web/geek/job` | 是 | **崩溃** | 不自动检索 | 服务端 `code 37 您的环境存在异常`；带自动化标志的外置浏览器同样被关 | 用户投喂 / `site:` 发现 |
+| BOSS 直聘 | 先打开 `www.zhipin.com/web/user/?ka=header-login`；登录后 `www.zhipin.com/web/geek/job` | 是 | 需用户登录 | **先打开登录页**，用户登录/验证后读取；不得未打开就标 manual | 服务端 `code 37 您的环境存在异常`；自动化标志的外置浏览器会被拦 | 普通浏览器打开登录页；登录后读列表；用户明确不看或无法登录才 blocked/manual |
 | 猎聘 | `www.liepin.com/zhaopin/` | 否（列表需 JS） | 待实测 | 次选 | SSR 不含职位；`robots.txt` `Disallow: /*?*`；高频会 302 到 transit | 详情页 `/job/<id>.shtml` 匿名可读 |
 | 前程无忧 51job | `we.51job.com/pc/search` | 需登录（用户完成） | 未登录空壳 | 登录后主渠道之一 | 未登录只返回空壳；结果页搜索框会消失，需回首页重搜 | 用户登录后打开；无浏览器工具时用户给链接/截图 |
 | 公众号 | 搜索引擎 `site:mp.weixin.qq.com`、搜狗微信 | 否 | 可用 | 线索源 | 文章可能图片化、旧岗重发或只收录校招，须回原公告核实 | 用户转发 / 官方公告 |
@@ -80,10 +80,10 @@ source: 简历 PDF + 用户口述
 | 智联 | `m.zhaopin.com/sou/jl{城市ID}/kw{词}/p{页}` | 不需要 | 至少 1 页结果或明确空结果 | blocked / empty |
 | 猎聘 | `www.liepin.com/zhaopin/`；详情 `/job/<id>.shtml` | 列表需 JS，详情匿名 | 至少 1 条可打开详情 | blocked / login |
 | 51job | `we.51job.com/pc/search` | 需登录（用户完成） | 登录后至少 1 页结果 | login / blocked |
-| 公众号 | 搜狗微信；`site:mp.weixin.qq.com` | 不需要 | 至少 1 篇可打开，且回到原公告核日期 | stale / empty |
-| BOSS | `www.zhipin.com/web/geek/job` | 需登录 + 风控 | 用户给链接/截图，或标 manual | manual / blocked |
+| 公众号 | 搜狗微信；`site:mp.weixin.qq.com` | 不需要 | 至少 1 篇公告可打开并回到原公告；正文/附件不可读时至少 1 条 `review_links` | stale / blocked / empty |
+| BOSS | 先开 `www.zhipin.com/web/user/?ka=header-login`；登录后 `/web/geek/job` | 需登录 + 风控 | 登录页已打开；用户登录/验证后至少 1 条可打开详情 | login（带 `entry_url` / `next_action`）/ blocked |
 
-**状态枚举**：`done`（有结果）、`empty`（明确空结果）、`blocked`（崩溃/验证码/302）、`login`（需用户登录）、`manual`（BOSS 人工）、`not_run`（未跑，必须写原因）。`stale` 只用于线索，不用于渠道。
+**状态枚举**：`done`（有结果）、`empty`（明确空结果）、`blocked`（崩溃/验证码/302）、`login`（登录页已打开，等用户登录）、`manual`（登录页已打开但用户明确不看/无法登录）、`not_run`（未跑，必须写原因）。`stale` 只用于线索，不用于渠道。
 
 **规则**
 
@@ -91,6 +91,10 @@ source: 简历 PDF + 用户口述
 - 未跑写 `not_run` + 原因；不得用“全网无”替代未跑渠道。
 - 单渠道最多 3 页 / 30 条；失败一次标 `blocked`，本轮不重试。
 - `done` 要有至少 1 页结果或明确空结果；`login` / `manual` 要写清楚下一步由谁做。
+- BOSS 开始先打开登录页，`status: login`，并写 `entry_url` 与 `next_action`（`open_login_page` / `wait_user_login` / `read_after_login`）；登录后再读列表。
+- BOSS 只有登录页已打开、用户明确不看或无法登录时才可 `manual`，且 `next_action: none`；不得未打开就写 `manual`。
+- 公众号正文或附件不可读时，输出 `review_links[]`：`company` / `title` / `url` / `source` / `retrieved_at` / `status: user_confirm`；每条必须有 http(s) 原链接，不能只写公司名。
+- `review_links` 是“请用户自己下载岗位表确认”的公告链接，不是岗位线索，不计入 `leads`，也不能写成“已确认有法务岗”。
 - 输出必须带渠道覆盖表；用户不需要再问“渠道全不全”。
 
 **日期门**
@@ -104,19 +108,19 @@ source: 简历 PDF + 用户口述
 
 **输出契约**
 
-对话必须包含：线索表（字段见 §7）、渠道覆盖表、最值得先看的 3 条、没搜成的渠道与下一步、下一步只做一件。
+对话必须包含：线索表（字段见 §7）、渠道覆盖表、最值得先看的 3 条、公众号/官网待确认链接（有则列 `review_links`）、没搜成的渠道与下一步、下一步只做一件。
 
 | 渠道 | 状态 | 结果/原因 |
 | --- | --- | --- |
 | 智联 | done | 例：3 页，8 条 |
 | 猎聘 | done | 例：2 条详情 |
 | 51job | login | 例：未登录，用户未提供 |
-| 公众号 | stale | 例：2 篇均为 2025 年文章，已剔除 |
-| BOSS | manual | 例：已给入口，等用户投喂 |
+| 公众号 | blocked | 例：正文验证码；另给 2 条 `review_links` 待用户下载岗位表 |
+| BOSS | login | 例：登录页已打开，等用户扫码；登录后继续读 |
 
 用户要文件时，按 [job-table-template.xlsx](job-table-template.xlsx) 生成五张表。
 
-机器检查：每轮另存 `search-run.json`（字段见 §7），至少含 `date` / `brief` / `channels` / `leads`；校验器检查五渠道、标题、薪资、日期来源、`live` 条件、相邻法学依据和去重。不通过不输出“可投”。
+机器检查：每轮另存 `search-run.json`（字段见 §7），至少含 `date` / `brief` / `channels` / `leads` / 有则 `review_links`；校验器检查五渠道、标题、薪资、日期来源、`live` 条件、相邻法学依据、BOSS 登录页字段、待确认链接和去重。不通过不输出“可投”。
 
 ### 3.1 渠道字段适配（缺失时怎么处理）
 
@@ -126,7 +130,7 @@ source: 简历 PDF + 用户口述
 | 猎聘 | 列表有 | 列表有 | 详情页；猎头岗看原雇主 | 日期缺失标 `unverified`，不进推荐 |
 | 51job | 列表有 | 列表有 | 详情页“发布时间/刷新时间” | “在线/回复时间”不是发布日期；无日期标 `unverified` |
 | 公众号 | 标题有 | 正文 | 正文或原公告 | 验证码/环境异常 → `blocked`；不拿旧文补日期 |
-| BOSS | 列表有 | 常被图标遮挡 | 详情或用户截图 | 薪资写 `unknown`；按 `manual` 交用户 |
+| BOSS | 列表有 | 常被图标遮挡 | 详情或用户截图 | 先打开登录页；登录后读列表；薪资写 `unknown`，不猜图标 |
 
 字段规则：
 
@@ -147,12 +151,13 @@ source: 简历 PDF + 用户口述
 - 移动版列表文本通常不含职位名和详情链接；用桌面版同一关键词补标题、链接和 JD 摘要，再按公司名合并薪资。
 - 不需要登录，不要为了“看全”去登录；桌面版只在需要标题、链接或核对同一职位是否还在时打开。
 
-### 4.2 BOSS 直聘（不自动检索）
+### 4.2 BOSS 直聘（先打开登录页，再读）
 
-- 职位页对普通请求返回 `{"code":37,"message":"您的环境存在异常."}`；内嵌侧栏会直接闪退，带自动化标志的外置浏览器也会被“打开即关”。
-- 因此本工作流不自动检索 BOSS，也不承诺“换外置浏览器就能用”。
-- 可用路径只有两条：用户自己在正常浏览器里看，然后把链接、截图或文字给 Skill；或用搜索引擎 `site:zhipin.com` 发现线索，打开仍需人工。
-- 记录渠道健康为 `blocked`，本轮不再重试。
+- **每轮先打开登录页**：`https://www.zhipin.com/web/user/?ka=header-login`，把页面交给用户扫码/验证；不要因为“要登录”就直接写 `manual`。
+- 登录页打开后记 `status: login`，并写 `entry_url` 与 `next_action`；用户登录/验证完成后，再打开 `/web/geek/job` 读列表，读到的岗位按正常线索规则处理。
+- 职位页对普通请求会返回 `{"code":37,"message":"您的环境存在异常."}`；自动化窗口被拦时，改用普通浏览器窗口打开登录页，不伪造环境、不绕过验证码。
+- 只有登录页已打开、用户明确不看或无法登录时，才可记 `manual` / `blocked`，并写清下一步；不得未打开就写“BOSS 看不了”。
+- 薪资被图标遮挡时写 `unknown`，不猜数字；列表可读后逐条打开详情确认。
 
 ### 4.3 猎聘
 
@@ -199,7 +204,7 @@ source: 简历 PDF + 用户口述
 
 - 登录只由用户在浏览器里完成；Skill 不保存账号、密码、cookie。
 - 不绕验证码、付费墙、访问控制；不伪造 UA 或指纹；不并发；单渠道单轮不超过 3 页或 30 条。
-- BOSS 不做自动检索；出现 `code 37` 即标 `blocked`，本轮不再打开。
+- BOSS 先打开登录页，登录由用户完成；登录后读取列表。出现 `code 37` 时先换普通浏览器打开登录页，仍被拦才标 `blocked`，本轮不再重试。
 - 智联移动版、猎聘详情页、公众号文章都是公开页面，不需要登录态。
 - 用户主动给账号、密码或验证码时，拒绝并说明只需要他自己登录。
 
@@ -225,6 +230,19 @@ transferable_evidence: 合同审查、合同台账
 gaps: 招投标项目经验待确认
 dupe_key: 某某科技|合同管理专员|南京
 notes: 猎头代招 / 疑似培训 / 已停止招聘
+```
+
+公众号/官网待确认公告（不进入线索表）：
+
+```yaml
+review_links:
+  - company: 某某省属国企
+    title: 2026 年社会招聘公告
+    url: https://mp.weixin.qq.com/...
+    source: 公众号
+    retrieved_at: 2026-12-08
+    status: user_confirm
+    note: 附件岗位表待用户下载后确认有无法务岗
 ```
 
 规则：
@@ -256,7 +274,7 @@ notes: 猎头代招 / 疑似培训 / 已停止招聘
 channel: boss
 env: dsh-sidepanel | web | user-browser
 date: 2026-11-18
-result: blocked | ok
+result: blocked | login | ok
 symptom: crash | login-wall | captcha | empty
 last_ok: 2026-11-17
 ```

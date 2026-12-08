@@ -106,7 +106,15 @@ $srfCode = $LASTEXITCODE
 $srfText = ($srfOut | Out-String).Trim()
 if ($srfCode -ne 0) { Write-Host $srfText }
 $srfStatus = if ($srfCode -eq 0 -and $srfText -match '^PASS search-run-fixtures') { 'PASS' } else { 'FAIL' }
-Add-Result 'search run' $srfStatus ($(if ($srfStatus -eq 'PASS') { 'valid passes; 4 invalid rejected' } else { $srfText }))
+Add-Result 'search run' $srfStatus ($(if ($srfStatus -eq 'PASS') { 'valid passes; 6 invalid rejected' } else { $srfText }))
+
+# 5d) Company research contract
+$crOut = & node (Join-Path $root 'tests\check-company-research.mjs') 2>&1
+$crCode = $LASTEXITCODE
+$crText = ($crOut | Out-String).Trim()
+if ($crCode -ne 0) { Write-Host $crText }
+$crStatus = if ($crCode -eq 0 -and $crText -match '^PASS company-research') { 'PASS' } else { 'FAIL' }
+Add-Result 'company research' $crStatus ($(if ($crStatus -eq 'PASS') { 'job/business/location/public-info + half-page' } else { $crText }))
 
 # 6) Installed package static check and entry hash
 $install = Join-Path $env:USERPROFILE '.config\opencode\skills\legal-career-advisor'

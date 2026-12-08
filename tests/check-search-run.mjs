@@ -13,6 +13,7 @@ const allowedLeadStatus = ["live", "stale", "unverified"];
 const allowedDateSource = ["jd_detail", "official_announcement", "user_screenshot", "none"];
 const allowedSalaryBasis = ["jd", "estimated", "unknown"];
 const allowedCategory = ["direct", "adjacent"];
+const allowedNextAction = ["open_login_page", "wait_user_login", "read_after_login", "download_attachment", "none"];
 const errors = [];
 
 let data;
@@ -43,6 +44,21 @@ for (const channel of channels) {
   if (!allowedChannelStatus.includes(channel.status)) errors.push(`channels.${channel.name}: invalid status ${channel.status}`);
   if (["blocked", "login", "manual", "not_run"].includes(channel.status) && !String(channel.reason || "").trim()) {
     errors.push(`channels.${channel.name}: ${channel.status} needs reason`);
+  }
+  if (channel.next_action && !allowedNextAction.includes(channel.next_action)) {
+    errors.push(`channels.${channel.name}: invalid next_action ${channel.next_action}`);
+  }
+  if (channel.name === "BOSS" && channel.status !== "done") {
+    if (!channel.next_action) errors.push("channels.BOSS: non-done BOSS needs next_action");
+    if (!String(channel.entry_url || "").includes("zhipin.com")) {
+      errors.push("channels.BOSS: non-done BOSS needs zhipin.com entry_url");
+    }
+    if (channel.status === "login" && !["open_login_page", "wait_user_login", "read_after_login"].includes(channel.next_action)) {
+      errors.push("channels.BOSS: login must open/wait/read after login page");
+    }
+    if (channel.status === "manual" && channel.next_action !== "none") {
+      errors.push("channels.BOSS: manual is only after login page, next_action must be none");
+    }
   }
 }
 
@@ -81,6 +97,25 @@ for (const [index, lead] of leads.entries()) {
   if (lead && lead.dupe_key) {
     if (dupeKeys.has(lead.dupe_key)) errors.push(`${where}.dupe_key: duplicate ${lead.dupe_key}`);
     dupeKeys.add(lead.dupe_key);
+  }
+}
+
+const reviewLinks = data.review_links === undefined ? [] : data.review_links;
+if (!Array.isArray(reviewLinks)) {
+  errors.push("review_links: must be an array");
+} else {
+  const reviewUrls = new Set();
+  for (const [index, link] of reviewLinks.entries()) {
+    const where = `review_links[${index}]`;
+    if (!link || !String(link.company || "").trim()) errors.push(`${where}.company: missing`);
+    if (!link || !String(link.title || "").trim()) errors.push(`${where}.title: missing`);
+    if (!link || !String(link.url || "").trim()) errors.push(`${where}.url: missing`);
+    if (link && !/^https?:\/\//.test(String(link.url || ""))) errors.push(`${where}.url: must be http(s)`);
+    if (!link || !String(link.source || "").trim()) errors.push(`${where}.source: missing`);
+    if (!link || !String(link.retrieved_at || "").trim()) errors.push(`${where}.retrieved_at: missing`);
+    if (!link || link.status !== "user_confirm") errors.push(`${where}.status: must be user_confirm`);
+    if (link && link.url && reviewUrls.has(link.url)) errors.push(`${where}.url: duplicate`);
+    if (link && link.url) reviewUrls.add(link.url);
   }
 }
 
