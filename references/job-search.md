@@ -184,6 +184,8 @@ material_changes: []         # 薪资/职责/门槛等实质变化
 
 集团名相同的总部、子公司、分公司**不自动合并**；`canonical_company_group` 只用于归类和展示。用工主体缺失时，才用集团名比对并标“可能重复”。
 
+同一用工主体、城市、标准化标题相同，但 `duty_tags` 重叠不足 2 项时，不自动合并，标 `possible_duplicate: true` 和 `duplicate_reason: duty_tags_overlap_less_than_2`，人工确认；标签只作辅助，不再是验收门槛。
+
 合并后保留：主来源、其他来源、最早可核发布日期、最后核验日期、不同来源的差异。`job_id` 由 `employer_legal_name|canonical_title|city` 稳定生成，不随平台、URL 或运行日期变化；运行批次单独记 `search_run_id`。
 
 **跨轮更新**

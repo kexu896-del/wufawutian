@@ -15,7 +15,9 @@
       "current_status": "待处理",
       "action": "立即投递",
       "next_action": "12-10 投递",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京松柏制造有限公司|法务|南京",
@@ -31,7 +33,9 @@
       "current_status": "已结束",
       "action": null,
       "next_action": "",
-      "close_reason": "已过期"
+      "close_reason": "已过期",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京青禾数据科技有限公司|法务|南京",
@@ -47,7 +51,9 @@
       "current_status": "待处理",
       "action": "先核实再投",
       "next_action": "打开原 JD 核验",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京济康医药有限公司|法务|南京",
@@ -63,7 +69,9 @@
       "current_status": "已结束",
       "action": null,
       "next_action": "",
-      "close_reason": "条件不符"
+      "close_reason": "条件不符",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京云帆软件有限公司|合同管理专员|南京",
@@ -79,7 +87,9 @@
       "current_status": "待处理",
       "action": "先核实再投",
       "next_action": "先核验岗位与法学依据",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京星野贸易有限公司|商务专员|南京",
@@ -95,7 +105,9 @@
       "current_status": "已结束",
       "action": null,
       "next_action": "",
-      "close_reason": "不匹配"
+      "close_reason": "不匹配",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京长川设备有限公司|法务|南京",
@@ -111,7 +123,9 @@
       "current_status": "已投",
       "action": null,
       "next_action": "12-12 跟进/关闭判断",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京博远能源有限公司|法务|南京",
@@ -127,7 +141,9 @@
       "current_status": "面试中",
       "action": null,
       "next_action": "12-12 问面试结果",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "某大型投资公司（猎头代招）|法务合规岗|南京",
@@ -143,7 +159,9 @@
       "current_status": "待处理",
       "action": "先核实再投",
       "next_action": "核实用工主体/原 JD",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     },
     {
       "canonical_key": "南京云汀生物技术有限公司|法务|南京",
@@ -159,7 +177,9 @@
       "current_status": "待处理",
       "action": "先核实再投",
       "next_action": "核实用工主体/原 JD",
-      "close_reason": ""
+      "close_reason": "",
+      "possible_duplicate": false,
+      "duplicate_reason": ""
     }
   ]
 }

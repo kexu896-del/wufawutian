@@ -29,6 +29,12 @@ export function makeJobId(lead) {
   return `JOB-${hash}`;
 }
 
+export function sameIdentity(a, b) {
+  return normalizeCompany(a.employer_legal_name || a.company) === normalizeCompany(b.employer_legal_name || b.company)
+    && String(a.city) === String(b.city)
+    && normalizeTitle(a.title) === normalizeTitle(b.title);
+}
+
 export function sameJob(a, b) {
   const legalA = normalizeCompany(a.employer_legal_name || a.company);
   const legalB = normalizeCompany(b.employer_legal_name || b.company);
@@ -99,6 +105,17 @@ export function runJobSearch(rawLeads, brief) {
     return { ...merged, ...decision };
   });
 
+  for (const job of canonical) {
+    const peers = canonical.filter((other) => other !== job && sameIdentity(job, other));
+    if (peers.length) {
+      job.possible_duplicate = true;
+      job.duplicate_reason = 'duty_tags_overlap_less_than_2';
+    } else {
+      job.possible_duplicate = false;
+      job.duplicate_reason = '';
+    }
+  }
+
   const actions = {};
   for (const job of canonical) {
     if (!job.action) continue;
@@ -121,6 +138,8 @@ export function runJobSearch(rawLeads, brief) {
       action: job.action,
       next_action: job.next_action,
       close_reason: job.close_reason,
+      possible_duplicate: job.possible_duplicate,
+      duplicate_reason: job.duplicate_reason,
       job_id: job.job_id
     })),
     actions,

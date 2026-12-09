@@ -45,4 +45,10 @@ assert.equal(sameJob(raw[0], raw[1]), true, "normalized title with location suff
 const firstBatch = { ...raw[0], first_seen_at: "2026-12-09", search_run_id: "SR-20261209-01" };
 const secondBatch = { ...raw[0], first_seen_at: "2026-12-15", search_run_id: "SR-20261215-01" };
 assert.equal(makeJobId(firstBatch), makeJobId(secondBatch), "job_id must ignore batch dates");
+const nearDup = runJobSearch([
+  { ...raw[0], id: "N1" },
+  { ...raw[0], id: "N2", source: "其他", duty_tags: ["contract_review", "labor"] }
+], brief);
+assert.equal(nearDup.canonical_jobs.length, 2);
+assert.equal(nearDup.canonical_jobs.every((job) => job.possible_duplicate === true), true);
 console.log(`PASS job-search-e2e: ${result.canonical_jobs.length} jobs, ${Object.keys(result.actions).length} action queues, ${result.quality.duplicates_merged} merged`);
