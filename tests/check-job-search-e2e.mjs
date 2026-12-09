@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { runJobSearch, makeJobId } from "./lib/job-search-model.mjs";
+import { runJobSearch, makeJobId, sameJob } from "./lib/job-search-model.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const fixture = path.join(root, "fixtures", "job-search-e2e");
@@ -24,7 +24,13 @@ assert.deepEqual(actualJobs, expectedSorted, "canonical jobs mismatch");
 assert.deepEqual(result.actions, expectedActions.actions, "action queues mismatch");
 assert.deepEqual(result.quality, expectedActions.quality, "quality stats mismatch");
 for (const job of result.canonical_jobs) {
-  assert.match(job.job_id, /^JOB-20261209-[A-F0-9]{8}$/);
+  assert.match(job.job_id, /^JOB-[A-F0-9]{10}$/);
+  assert.doesNotMatch(job.job_id, /2026/);
 }
-assert.equal(makeJobId(raw[0], brief.run_date), makeJobId(raw[0], brief.run_date), "job_id must be stable");
+assert.equal(makeJobId(raw[0]), makeJobId(raw[0]), "job_id must be stable");
+assert.equal(
+  sameJob(raw[0], { ...raw[1], employer_legal_name: "南京云杉科技集团", company: "南京云杉科技集团", duty_tags: ["contract_review", "litigation"] }),
+  false,
+  "parent group must not merge with subsidiary"
+);
 console.log(`PASS job-search-e2e: ${result.canonical_jobs.length} jobs, ${Object.keys(result.actions).length} action queues, ${result.quality.duplicates_merged} merged`);

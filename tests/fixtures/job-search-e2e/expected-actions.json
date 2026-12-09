@@ -3,90 +3,146 @@
     {
       "canonical_key": "南京云杉科技有限公司|法务专员|南京",
       "company": "南京云杉科技有限公司",
+      "employer_legal_name": "南京云杉科技有限公司",
+      "canonical_company_group": "南京云杉科技",
       "title": "法务专员",
       "city": "南京",
-      "sources": ["智联", "51job"],
+      "sources": [
+        "智联",
+        "51job"
+      ],
       "posted_at": "2026-11-20",
-      "current_status": "可投",
-      "action": "立即投"
+      "current_status": "待处理",
+      "action": "立即投递",
+      "next_action": "12-10 投递",
+      "close_reason": ""
     },
     {
       "canonical_key": "南京松柏制造有限公司|法务|南京",
       "company": "南京松柏制造有限公司",
+      "employer_legal_name": "南京松柏制造有限公司",
+      "canonical_company_group": "南京松柏制造",
       "title": "法务",
       "city": "南京",
-      "sources": ["智联"],
+      "sources": [
+        "智联"
+      ],
       "posted_at": "2026-10-01",
-      "current_status": "已过期",
-      "action": "暂不投入"
+      "current_status": "已结束",
+      "action": "暂不投入",
+      "next_action": "",
+      "close_reason": "过期"
     },
     {
       "canonical_key": "南京青禾数据科技有限公司|法务|南京",
       "company": "南京青禾数据科技有限公司",
+      "employer_legal_name": "南京青禾数据科技有限公司",
+      "canonical_company_group": "南京青禾数据科技",
       "title": "法务",
       "city": "南京",
-      "sources": ["BOSS"],
+      "sources": [
+        "BOSS"
+      ],
       "posted_at": "2026-12-01",
-      "current_status": "待核验",
-      "action": "先问再投"
+      "current_status": "待处理",
+      "action": "先核实再投",
+      "next_action": "打开原 JD 核验",
+      "close_reason": ""
     },
     {
       "canonical_key": "南京济康医药有限公司|法务|南京",
       "company": "南京济康医药有限公司",
+      "employer_legal_name": "南京济康医药有限公司",
+      "canonical_company_group": "南京济康医药",
       "title": "法务",
       "city": "南京",
-      "sources": ["智联"],
+      "sources": [
+        "智联"
+      ],
       "posted_at": "2026-11-25",
-      "current_status": "已排除",
-      "action": "暂不投入"
+      "current_status": "已结束",
+      "action": "暂不投入",
+      "next_action": "",
+      "close_reason": "硬门槛"
     },
     {
       "canonical_key": "南京云帆软件有限公司|合同管理专员|南京",
       "company": "南京云帆软件有限公司",
+      "employer_legal_name": "南京云帆软件有限公司",
+      "canonical_company_group": "南京云帆软件",
       "title": "合同管理专员",
       "city": "南京",
-      "sources": ["51job"],
+      "sources": [
+        "51job"
+      ],
       "posted_at": "2026-11-28",
-      "current_status": "可投",
-      "action": "先问再投"
+      "current_status": "待处理",
+      "action": "先核实再投",
+      "next_action": "先核验岗位与法学依据",
+      "close_reason": ""
     },
     {
       "canonical_key": "南京星野贸易有限公司|商务专员|南京",
       "company": "南京星野贸易有限公司",
+      "employer_legal_name": "南京星野贸易有限公司",
+      "canonical_company_group": "南京星野贸易",
       "title": "商务专员",
       "city": "南京",
-      "sources": ["智联"],
+      "sources": [
+        "智联"
+      ],
       "posted_at": "2026-11-26",
-      "current_status": "已排除",
-      "action": "暂不投入"
+      "current_status": "已结束",
+      "action": "暂不投入",
+      "next_action": "",
+      "close_reason": "不匹配"
     },
     {
       "canonical_key": "南京长川设备有限公司|法务|南京",
       "company": "南京长川设备有限公司",
+      "employer_legal_name": "南京长川设备有限公司",
+      "canonical_company_group": "南京长川设备",
       "title": "法务",
       "city": "南京",
-      "sources": ["BOSS"],
+      "sources": [
+        "BOSS"
+      ],
       "posted_at": "2026-11-22",
-      "current_status": "待沟通",
-      "action": "跟进/关闭判断"
+      "current_status": "已投",
+      "action": null,
+      "next_action": "12-12 跟进/关闭判断",
+      "close_reason": ""
     },
     {
       "canonical_key": "南京博远能源有限公司|法务|南京",
       "company": "南京博远能源有限公司",
+      "employer_legal_name": "南京博远能源有限公司",
+      "canonical_company_group": "南京博远能源",
       "title": "法务",
       "city": "南京",
-      "sources": ["猎聘"],
+      "sources": [
+        "猎聘"
+      ],
       "posted_at": "2026-11-30",
-      "current_status": "进入面试",
-      "action": "面试中"
+      "current_status": "面试中",
+      "action": null,
+      "next_action": "12-12 问面试结果",
+      "close_reason": ""
     }
   ],
   "actions": {
-    "立即投": ["南京云杉科技有限公司|法务专员"],
-    "先问再投": ["南京青禾数据科技有限公司|法务", "南京云帆软件有限公司|合同管理专员"],
-    "暂不投入": ["南京松柏制造有限公司|法务", "南京济康医药有限公司|法务", "南京星野贸易有限公司|商务专员"],
-    "跟进/关闭判断": ["南京长川设备有限公司|法务"],
-    "面试中": ["南京博远能源有限公司|法务"]
+    "立即投递": [
+      "南京云杉科技有限公司|法务专员"
+    ],
+    "暂不投入": [
+      "南京松柏制造有限公司|法务",
+      "南京济康医药有限公司|法务",
+      "南京星野贸易有限公司|商务专员"
+    ],
+    "先核实再投": [
+      "南京青禾数据科技有限公司|法务",
+      "南京云帆软件有限公司|合同管理专员"
+    ]
   },
   "quality": {
     "channels_scanned": 5,

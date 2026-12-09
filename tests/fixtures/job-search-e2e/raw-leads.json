@@ -1,68 +1,245 @@
 [
   {
-    "id": "L1", "company": "南京云杉科技有限公司", "title": "法务专员", "city": "南京",
-    "source": "智联", "source_url": "https://example.com/zhaopin/l1",
-    "posted_at": "2026-11-20", "jd_status": "open", "salary_min": 12, "salary_max": 18,
-    "salary_text": "12-18K", "duties": ["采购合同", "销售合同", "合同审核"],
-    "legal_basis": "法务岗位本身", "job_category": "direct"
+    "id": "L1",
+    "company": "南京云杉科技有限公司",
+    "title": "法务专员",
+    "city": "南京",
+    "source": "智联",
+    "source_url": "https://example.com/zhaopin/l1",
+    "posted_at": "2026-11-20",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 18,
+    "salary_text": "12-18K",
+    "duties": [
+      "采购合同",
+      "销售合同",
+      "合同审核"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "employer_legal_name": "南京云杉科技有限公司",
+    "canonical_company_group": "南京云杉科技",
+    "duty_tags": [
+      "contract_review",
+      "corporate_governance"
+    ]
   },
   {
-    "id": "L2", "company": "南京云杉科技有限公司", "title": "法务专员（南京）", "city": "南京",
-    "source": "51job", "source_url": "https://example.com/51job/l2",
-    "posted_at": "2026-11-21", "jd_status": "open", "salary_min": 12, "salary_max": 18,
-    "salary_text": "12-18K", "duties": ["采购合同", "销售合同", "合同审核"],
-    "legal_basis": "法务岗位本身", "job_category": "direct"
+    "id": "L2",
+    "company": "南京云杉科技有限公司",
+    "title": "法务专员（南京）",
+    "city": "南京",
+    "source": "51job",
+    "source_url": "https://example.com/51job/l2",
+    "posted_at": "2026-11-21",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 18,
+    "salary_text": "12-18K",
+    "duties": [
+      "采购合同",
+      "销售合同",
+      "合同审核"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "employer_legal_name": "南京云杉科技有限公司",
+    "canonical_company_group": "南京云杉科技",
+    "duty_tags": [
+      "contract_review",
+      "corporate_governance"
+    ]
   },
   {
-    "id": "L3", "company": "南京松柏制造有限公司", "title": "法务", "city": "南京",
-    "source": "智联", "source_url": "https://example.com/zhaopin/l3",
-    "posted_at": "2026-10-01", "jd_status": "open", "salary_min": 12, "salary_max": 16,
-    "salary_text": "12-16K", "duties": ["合同审核", "诉讼", "合规"],
-    "legal_basis": "法务岗位本身", "job_category": "direct"
+    "id": "L3",
+    "company": "南京松柏制造有限公司",
+    "title": "法务",
+    "city": "南京",
+    "source": "智联",
+    "source_url": "https://example.com/zhaopin/l3",
+    "posted_at": "2026-10-01",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 16,
+    "salary_text": "12-16K",
+    "duties": [
+      "合同审核",
+      "诉讼",
+      "合规"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "employer_legal_name": "南京松柏制造有限公司",
+    "canonical_company_group": "南京松柏制造",
+    "duty_tags": [
+      "contract_review",
+      "litigation",
+      "compliance"
+    ]
   },
   {
-    "id": "L4", "company": "南京青禾数据科技有限公司", "title": "法务", "city": "南京",
-    "source": "BOSS", "source_url": "https://example.com/boss/l4",
-    "posted_at": "2026-12-01", "jd_status": "unavailable", "salary_min": 12, "salary_max": 18,
-    "salary_text": "12-18K", "duties": ["合同审核", "数据合规", "诉讼"],
-    "legal_basis": "法务岗位本身", "job_category": "direct"
+    "id": "L4",
+    "company": "南京青禾数据科技有限公司",
+    "title": "法务",
+    "city": "南京",
+    "source": "BOSS",
+    "source_url": "https://example.com/boss/l4",
+    "posted_at": "2026-12-01",
+    "jd_status": "unavailable",
+    "salary_min": 12,
+    "salary_max": 18,
+    "salary_text": "12-18K",
+    "duties": [
+      "合同审核",
+      "数据合规",
+      "诉讼"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "employer_legal_name": "南京青禾数据科技有限公司",
+    "canonical_company_group": "南京青禾数据科技",
+    "duty_tags": [
+      "contract_review",
+      "data_privacy",
+      "litigation"
+    ]
   },
   {
-    "id": "L5", "company": "南京济康医药有限公司", "title": "法务", "city": "南京",
-    "source": "智联", "source_url": "https://example.com/zhaopin/l5",
-    "posted_at": "2026-11-25", "jd_status": "open", "salary_min": 15, "salary_max": 20,
-    "salary_text": "15-20K", "duties": ["合同审核", "合规", "诉讼"],
-    "legal_basis": "法务岗位本身", "job_category": "direct",
-    "industry_required": "医药行业", "industry_match": false
+    "id": "L5",
+    "company": "南京济康医药有限公司",
+    "title": "法务",
+    "city": "南京",
+    "source": "智联",
+    "source_url": "https://example.com/zhaopin/l5",
+    "posted_at": "2026-11-25",
+    "jd_status": "open",
+    "salary_min": 15,
+    "salary_max": 20,
+    "salary_text": "15-20K",
+    "duties": [
+      "合同审核",
+      "合规",
+      "诉讼"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "industry_required": "医药行业",
+    "industry_match": false,
+    "employer_legal_name": "南京济康医药有限公司",
+    "canonical_company_group": "南京济康医药",
+    "duty_tags": [
+      "contract_review",
+      "compliance",
+      "litigation"
+    ]
   },
   {
-    "id": "L6", "company": "南京云帆软件有限公司", "title": "合同管理专员", "city": "南京",
-    "source": "51job", "source_url": "https://example.com/51job/l6",
-    "posted_at": "2026-11-28", "jd_status": "open", "salary_min": 12, "salary_max": 16,
-    "salary_text": "12-16K", "duties": ["合同审核", "合同台账", "采购支持"],
-    "legal_basis": "法学、法律相关专业", "job_category": "adjacent"
+    "id": "L6",
+    "company": "南京云帆软件有限公司",
+    "title": "合同管理专员",
+    "city": "南京",
+    "source": "51job",
+    "source_url": "https://example.com/51job/l6",
+    "posted_at": "2026-11-28",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 16,
+    "salary_text": "12-16K",
+    "duties": [
+      "合同审核",
+      "合同台账",
+      "采购支持"
+    ],
+    "legal_basis": "法学、法律相关专业",
+    "job_category": "adjacent",
+    "employer_legal_name": "南京云帆软件有限公司",
+    "canonical_company_group": "南京云帆软件",
+    "duty_tags": [
+      "contract_review",
+      "compliance"
+    ]
   },
   {
-    "id": "L7", "company": "南京星野贸易有限公司", "title": "商务专员", "city": "南京",
-    "source": "智联", "source_url": "https://example.com/zhaopin/l7",
-    "posted_at": "2026-11-26", "jd_status": "open", "salary_min": 10, "salary_max": 14,
-    "salary_text": "10-14K", "duties": ["订单跟进", "客户沟通", "报价"],
-    "legal_basis": "专业不限", "job_category": "adjacent"
+    "id": "L7",
+    "company": "南京星野贸易有限公司",
+    "title": "商务专员",
+    "city": "南京",
+    "source": "智联",
+    "source_url": "https://example.com/zhaopin/l7",
+    "posted_at": "2026-11-26",
+    "jd_status": "open",
+    "salary_min": 10,
+    "salary_max": 14,
+    "salary_text": "10-14K",
+    "duties": [
+      "订单跟进",
+      "客户沟通",
+      "报价"
+    ],
+    "legal_basis": "专业不限",
+    "job_category": "adjacent",
+    "employer_legal_name": "南京星野贸易有限公司",
+    "canonical_company_group": "南京星野贸易",
+    "duty_tags": [
+      "sales_ops"
+    ]
   },
   {
-    "id": "L8", "company": "南京长川设备有限公司", "title": "法务", "city": "南京",
-    "source": "BOSS", "source_url": "https://example.com/boss/l8",
-    "posted_at": "2026-11-22", "jd_status": "open", "salary_min": 12, "salary_max": 15,
-    "salary_text": "12-15K", "duties": ["合同审核", "诉讼", "合规"],
-    "legal_basis": "法务岗位本身", "job_category": "direct",
-    "applied_at": "2026-12-02", "last_feedback": ""
+    "id": "L8",
+    "company": "南京长川设备有限公司",
+    "title": "法务",
+    "city": "南京",
+    "source": "BOSS",
+    "source_url": "https://example.com/boss/l8",
+    "posted_at": "2026-11-22",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 15,
+    "salary_text": "12-15K",
+    "duties": [
+      "合同审核",
+      "诉讼",
+      "合规"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "applied_at": "2026-12-02",
+    "last_feedback": "",
+    "employer_legal_name": "南京长川设备有限公司",
+    "canonical_company_group": "南京长川设备",
+    "duty_tags": [
+      "contract_review",
+      "litigation",
+      "compliance"
+    ]
   },
   {
-    "id": "L9", "company": "南京博远能源有限公司", "title": "法务", "city": "南京",
-    "source": "猎聘", "source_url": "https://example.com/liepin/l9",
-    "posted_at": "2026-11-30", "jd_status": "open", "salary_min": 14, "salary_max": 20,
-    "salary_text": "14-20K", "duties": ["合同审核", "诉讼", "合规"],
-    "legal_basis": "法务岗位本身", "job_category": "direct",
-    "interview_at": "2026-12-08"
+    "id": "L9",
+    "company": "南京博远能源有限公司",
+    "title": "法务",
+    "city": "南京",
+    "source": "猎聘",
+    "source_url": "https://example.com/liepin/l9",
+    "posted_at": "2026-11-30",
+    "jd_status": "open",
+    "salary_min": 14,
+    "salary_max": 20,
+    "salary_text": "14-20K",
+    "duties": [
+      "合同审核",
+      "诉讼",
+      "合规"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "interview_at": "2026-12-08",
+    "employer_legal_name": "南京博远能源有限公司",
+    "canonical_company_group": "南京博远能源",
+    "duty_tags": [
+      "contract_review",
+      "litigation",
+      "compliance"
+    ]
   }
 ]
