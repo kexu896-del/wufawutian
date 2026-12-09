@@ -12,6 +12,22 @@ function Add-Result($name, $status, $detail) {
   Write-Host ("{0,-7} {1}: {2}" -f $status, $name, $detail)
 }
 
+function Invoke-Check {
+  param(
+    [string]$Name,
+    [scriptblock]$Command,
+    [string]$Pattern,
+    [string]$PassDetail
+  )
+  $out = & $Command 2>&1
+  $code = $LASTEXITCODE
+  $text = ($out | Out-String).Trim()
+  $ok = $code -eq 0 -and $text -match $Pattern
+  $status = if ($ok) { 'PASS' } else { 'FAIL' }
+  if (-not $ok) { Write-Host $text }
+  Add-Result $Name $status ($(if ($ok) { $PassDetail } else { $text }))
+}
+
 $node = Get-Command node -ErrorAction SilentlyContinue
 if (-not $node) {
   Add-Result 'environment' 'FAIL' 'node missing'
@@ -19,7 +35,7 @@ if (-not $node) {
   exit 1
 }
 
-# 1) Workbench functional regression
+# 1) Workbench functional regression (special: summary line)
 $workbenchOut = & node (Join-Path $root 'tests\wb-validate-v2.mjs') 2>&1
 $workbenchCode = $LASTEXITCODE
 $workbenchText = ($workbenchOut | Out-String)
@@ -28,7 +44,7 @@ if ($workbenchCode -ne 0) { Write-Host $workbenchText }
 $workbenchStatus = if ($workbenchCode -eq 0 -and $workbenchText -match '42/42 passed') { 'PASS' } else { 'FAIL' }
 Add-Result 'workbench' $workbenchStatus ($(if ($summaryLine) { $summaryLine.Trim() } else { 'no summary' }))
 
-# 2) 390-width smoke check
+# 2) 390-width smoke check (special: Edge gating)
 if (Test-Path -LiteralPath $edge) {
   $narrowOut = & node (Join-Path $root 'tests\qa-390-smoke.mjs') 2>&1
   $narrowCode = $LASTEXITCODE
@@ -40,97 +56,58 @@ if (Test-Path -LiteralPath $edge) {
   Add-Result 'narrow 390' 'SKIP' 'Edge not found'
 }
 
-# 3) PROJECT-STATE consistency
-$stateOut = & node (Join-Path $root 'tests\check-project-state.mjs') 2>&1
-$stateCode = $LASTEXITCODE
-$stateText = ($stateOut | Out-String).Trim()
-if ($stateCode -ne 0) { Write-Host $stateText }
-$stateStatus = if ($stateCode -eq 0 -and $stateText -match '^PASS project-state') { 'PASS' } else { 'FAIL' }
-Add-Result 'project state' $stateStatus ($(if ($stateStatus -eq 'PASS') { 'version / hashes / QA-001 aligned' } else { $stateText }))
+# 3-5) Repeated command checks
+Invoke-Check -Name 'project state' -Pattern '^PASS project-state' -PassDetail 'version / hashes / QA-001 aligned' -Command {
+  node (Join-Path $root 'tests\check-project-state.mjs')
+}
 
-# 4) Application package contract
-$pkgOut = & node (Join-Path $root 'tests\check-application-package.mjs') (Join-Path $root 'tests\fixtures\application-package') 2>&1
-$pkgCode = $LASTEXITCODE
-$pkgText = ($pkgOut | Out-String).Trim()
-if ($pkgCode -ne 0) { Write-Host $pkgText }
-$pkgStatus = if ($pkgCode -eq 0 -and $pkgText -match '^PASS application-package') { 'PASS' } else { 'FAIL' }
-Add-Result 'application package' $pkgStatus ($(if ($pkgStatus -eq 'PASS') { 'design intent / master / versions / review' } else { $pkgText }))
+Invoke-Check -Name 'application package' -Pattern '^PASS application-package' -PassDetail 'design intent / master / versions / review' -Command {
+  node (Join-Path $root 'tests\check-application-package.mjs') (Join-Path $root 'tests\fixtures\application-package')
+}
 
-$pkgV2Out = & node (Join-Path $root 'tests\check-application-package.mjs') (Join-Path $root 'tests\fixtures\application-package-v2') 2>&1
-$pkgV2Code = $LASTEXITCODE
-$pkgV2Text = ($pkgV2Out | Out-String).Trim()
-if ($pkgV2Code -ne 0) { Write-Host $pkgV2Text }
-$pkgV2Status = if ($pkgV2Code -eq 0 -and $pkgV2Text -match '^PASS application-package') { 'PASS' } else { 'FAIL' }
-Add-Result 'application package v2' $pkgV2Status ($(if ($pkgV2Status -eq 'PASS') { 'narrative brief / primary evidence / decompression' } else { $pkgV2Text }))
+Invoke-Check -Name 'application package v2' -Pattern '^PASS application-package' -PassDetail 'narrative brief / primary evidence / decompression' -Command {
+  node (Join-Path $root 'tests\check-application-package.mjs') (Join-Path $root 'tests\fixtures\application-package-v2')
+}
 
-$ncOut = & node (Join-Path $root 'tests\lib\resume-contract.test.mjs') 2>&1
-$ncCode = $LASTEXITCODE
-$ncText = ($ncOut | Out-String).Trim()
-if ($ncCode -ne 0) { Write-Host $ncText }
-$ncStatus = if ($ncCode -eq 0 -and $ncText -match 'SUMMARY: 6/6 passed') { 'PASS' } else { 'FAIL' }
-Add-Result 'narrative contract tests' $ncStatus ($(if ($ncStatus -eq 'PASS') { 'validateNarrative red-green slices' } else { $ncText }))
+Invoke-Check -Name 'narrative contract tests' -Pattern 'SUMMARY: 6/6 passed' -PassDetail 'validateNarrative red-green slices' -Command {
+  node (Join-Path $root 'tests\lib\resume-contract.test.mjs')
+}
 
-$nrOut = & node (Join-Path $root 'tests\review-resume-narrative.mjs') (Join-Path $root 'tests\fixtures\application-package-v2') 2>&1
-$nrCode = $LASTEXITCODE
-$nrText = ($nrOut | Out-String).Trim()
-if ($nrCode -ne 0) { Write-Host $nrText }
-$nrStatus = if ($nrCode -eq 0 -and $nrText -match '^(PASS|FAIL) narrative review') { 'PASS' } else { 'FAIL' }
-Add-Result 'narrative review' $nrStatus ($(if ($nrStatus -eq 'PASS') { 'brief / primary trace / warnings' } else { $nrText }))
+Invoke-Check -Name 'narrative review' -Pattern '^(PASS|FAIL) narrative review' -PassDetail 'brief / primary trace / warnings' -Command {
+  node (Join-Path $root 'tests\review-resume-narrative.mjs') (Join-Path $root 'tests\fixtures\application-package-v2')
+}
 
-$nrTestOut = & node (Join-Path $root 'tests\review-resume-narrative.test.mjs') 2>&1
-$nrTestCode = $LASTEXITCODE
-$nrTestText = ($nrTestOut | Out-String).Trim()
-if ($nrTestCode -ne 0) { Write-Host $nrTestText }
-$nrTestStatus = if ($nrTestCode -eq 0 -and $nrTestText -match 'SUMMARY: 8/8 passed') { 'PASS' } else { 'FAIL' }
-Add-Result 'narrative review tests' $nrTestStatus ($(if ($nrTestStatus -eq 'PASS') { 'hard fail / warning fixtures' } else { $nrTestText }))
+Invoke-Check -Name 'narrative review tests' -Pattern 'SUMMARY: 8/8 passed' -PassDetail 'hard fail / warning fixtures' -Command {
+  node (Join-Path $root 'tests\review-resume-narrative.test.mjs')
+}
 
-# 5) Skill entry contract
-$entryOut = & node (Join-Path $root 'tests\check-skill-entry.mjs') 2>&1
-$entryCode = $LASTEXITCODE
-$entryText = ($entryOut | Out-String).Trim()
-if ($entryCode -ne 0) { Write-Host $entryText }
-$entryStatus = if ($entryCode -eq 0 -and $entryText -match '^PASS skill-entry') { 'PASS' } else { 'FAIL' }
-Add-Result 'skill entry' $entryStatus ($(if ($entryStatus -eq 'PASS') { '150-line cap / routes cover all workflows / links resolve' } else { $entryText }))
+Invoke-Check -Name 'skill entry' -Pattern '^PASS skill-entry' -PassDetail '150-line cap / routes cover all workflows / links resolve' -Command {
+  node (Join-Path $root 'tests\check-skill-entry.mjs')
+}
 
-# 5b) SearchContract drift guard
-$scOut = & node (Join-Path $root 'tests\check-search-contract.mjs') 2>&1
-$scCode = $LASTEXITCODE
-$scText = ($scOut | Out-String).Trim()
-if ($scCode -ne 0) { Write-Host $scText }
-$scStatus = if ($scCode -eq 0 -and $scText -match '^PASS search-contract') { 'PASS' } else { 'FAIL' }
-Add-Result 'search contract' $scStatus ($(if ($scStatus -eq 'PASS') { 'SearchRun canonical; 5 channels; 4 references' } else { $scText }))
+Invoke-Check -Name 'search contract' -Pattern '^PASS search-contract' -PassDetail 'SearchRun canonical; 5 channels; 4 references' -Command {
+  node (Join-Path $root 'tests\check-search-contract.mjs')
+}
 
-# 5c) SearchRun fixture validation
-$srfOut = & node (Join-Path $root 'tests\check-search-run-fixtures.mjs') 2>&1
-$srfCode = $LASTEXITCODE
-$srfText = ($srfOut | Out-String).Trim()
-if ($srfCode -ne 0) { Write-Host $srfText }
-$srfStatus = if ($srfCode -eq 0 -and $srfText -match '^PASS search-run-fixtures') { 'PASS' } else { 'FAIL' }
-Add-Result 'search run' $srfStatus ($(if ($srfStatus -eq 'PASS') { 'valid passes; 6 invalid rejected' } else { $srfText }))
+Invoke-Check -Name 'search run' -Pattern '^PASS search-run-fixtures' -PassDetail 'valid passes; 6 invalid rejected' -Command {
+  node (Join-Path $root 'tests\check-search-run-fixtures.mjs')
+}
 
-# 5d) Company research contract
-$crOut = & node (Join-Path $root 'tests\check-company-research.mjs') 2>&1
-$crCode = $LASTEXITCODE
-$crText = ($crOut | Out-String).Trim()
-if ($crCode -ne 0) { Write-Host $crText }
-$crStatus = if ($crCode -eq 0 -and $crText -match '^PASS company-research') { 'PASS' } else { 'FAIL' }
-Add-Result 'company research' $crStatus ($(if ($crStatus -eq 'PASS') { 'job/business/location/public-info + half-page' } else { $crText }))
+Invoke-Check -Name 'company research' -Pattern '^PASS company-research' -PassDetail 'job/business/location/public-info + half-page' -Command {
+  node (Join-Path $root 'tests\check-company-research.mjs')
+}
 
-# 5e) Fact lock cross-file consistency
+Invoke-Check -Name 'interview speaking' -Pattern '^PASS interview-speaking' -PassDetail 'three layers; first-round limits; story lengths' -Command {
+  node (Join-Path $root 'tests\check-interview-speaking.mjs')
+}
+
+# 5e) Fact lock (special: valid must pass and invalid must fail)
 $flValid = & node (Join-Path $root 'tests\check-fact-lock.mjs') (Join-Path $root 'tests\fixtures\fact-lock\valid') 2>&1
 $flValidCode = $LASTEXITCODE
 $flInvalid = & node (Join-Path $root 'tests\check-fact-lock.mjs') (Join-Path $root 'tests\fixtures\fact-lock\invalid') 2>&1
 $flInvalidCode = $LASTEXITCODE
 $flStatus = if ($flValidCode -eq 0 -and $flInvalidCode -eq 1) { 'PASS' } else { 'FAIL' }
 Add-Result 'fact lock' $flStatus ($(if ($flStatus -eq 'PASS') { 'approved values pass; forbidden variants rejected' } else { "valid=$flValidCode invalid=$flInvalidCode" }))
-
-# 5f) Interview speaking contract
-$isOut = & node (Join-Path $root 'tests\check-interview-speaking.mjs') 2>&1
-$isCode = $LASTEXITCODE
-$isText = ($isOut | Out-String).Trim()
-if ($isCode -ne 0) { Write-Host $isText }
-$isStatus = if ($isCode -eq 0 -and $isText -match '^PASS interview-speaking') { 'PASS' } else { 'FAIL' }
-Add-Result 'interview speaking' $isStatus ($(if ($isStatus -eq 'PASS') { 'three layers; first-round limits; story lengths' } else { $isText }))
 
 # 6) Installed package static check and entry hash
 $install = Join-Path $env:USERPROFILE '.config\opencode\skills\legal-career-advisor'
@@ -166,7 +143,7 @@ if (-not (Test-Path -LiteralPath $install)) {
   }
 }
 
-# 6) Optional PDF visual check
+# 7) Optional PDF visual check
 if ($WithPdf) {
   if (-not (Test-Path -LiteralPath $edge)) {
     Add-Result 'pdf visual' 'SKIP' 'Edge not found'
