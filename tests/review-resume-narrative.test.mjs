@@ -105,6 +105,16 @@ run('abstract nouns and template phrases are warnings', () => {
   } finally { close(dir); }
 });
 
+run('internal review language in the body is a hard finding', () => {
+  const dir = caseDir();
+  try {
+    fs.appendFileSync(path.join(dir, 'resume_v1.md'), '\n- 经济性裁员案件结果待确认后加入正式版。\n', 'utf8');
+    const result = reviewPackage(dir);
+    assert.ok(result.findings.some((f) => f.code === 'internal-review-language' && f.severity === 'fail'));
+    assert.ok(result.summary.fail > 0);
+  } finally { close(dir); }
+});
+
 run('percentage without baseline is only a warning', () => {
   const dir = caseDir();
   try {

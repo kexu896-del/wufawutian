@@ -77,8 +77,12 @@ Invoke-Check -Name 'narrative review' -Pattern '^(PASS|FAIL) narrative review' -
   node (Join-Path $root 'tests\review-resume-narrative.mjs') (Join-Path $root 'tests\fixtures\application-package-v2')
 }
 
-Invoke-Check -Name 'narrative review tests' -Pattern 'SUMMARY: 8/8 passed' -PassDetail 'hard fail / warning fixtures' -Command {
+Invoke-Check -Name 'narrative review tests' -Pattern 'SUMMARY: 9/9 passed' -PassDetail 'hard fail / warning fixtures' -Command {
   node (Join-Path $root 'tests\review-resume-narrative.test.mjs')
+}
+
+Invoke-Check -Name 'natural language rules' -Pattern 'SUMMARY: 14/14 passed' -PassDetail 'normal examples pass; abstract/template/action/generic/percentage/internal rejected' -Command {
+  node (Join-Path $root 'tests\lib\resume-natural-language.test.mjs')
 }
 
 Invoke-Check -Name 'skill entry' -Pattern '^PASS skill-entry' -PassDetail '150-line cap / routes cover all workflows / links resolve' -Command {

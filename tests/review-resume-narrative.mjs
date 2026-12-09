@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseBulletTrace, validateNarrative } from './lib/resume-contract.mjs';
+import { findNaturalLanguageIssues } from './lib/resume-natural-language.mjs';
 
 export function reviewPackage(inputDir) {
   const root = path.resolve(inputDir);
@@ -80,51 +81,9 @@ export function reviewPackage(inputDir) {
   if (bullets.length >= 4 && (labelBullets.length >= 4 || labelBullets.length / bullets.length >= 0.6)) {
     add('warn', 'label-density-high', `有 ${labelBullets.length}/${bullets.length} 条以“标签：”开头；检查是否在给每条贴能力标签。`, resumeFile);
   }
-  const vaguePatterns = [/负责[^，。；]{0,6}(工作|事务)/g, /参与[^，。；]{0,6}(项目|工作)/g, /协助[^，。；]{0,6}(工作|项目)/g, /提供支持/g, /系统识别/g, /较强的沟通/g, /深入了解/g];
-  const vagueHits = [];
-  for (const bullet of bullets) {
-    for (const pattern of vaguePatterns) {
-      if (pattern.test(bullet)) vagueHits.push(bullet.slice(0, 36));
-      pattern.lastIndex = 0;
-    }
-  }
-  if (vagueHits.length >= 2) {
-    add('warn', 'vague-phrases', `有 ${vagueHits.length} 处“负责/参与/协助/支持”式空泛表达，逐条确认是否准确描述了责任边界。`, resumeFile);
-  }
-  for (const bullet of bullets) {
-    if (!/\d+(?:\.\d+)?%/.test(bullet)) continue;
-    if (!/(从|较|相比|原|基线|之前|去年|同比|环比)/.test(bullet)) {
-      add('warn', 'percentage-without-baseline', `百分比没有基准或对比：${bullet.slice(0, 50)}`, resumeFile);
-    }
-  }
-
-  const abstractTerms = ['风险识别', '风险分配', '责任衔接', '业务赋能', '管理闭环', '流程优化', '体系建设', '推进落地', '相关程序', '相关事项', '综合能力', '专业能力'];
-  for (const bullet of bullets) {
-    const hits = abstractTerms.filter((term) => bullet.includes(term));
-    if (hits.length >= 2) {
-      add('warn', 'abstract-noun-density', `抽象名词密度偏高（${hits.join('、')}）：${bullet.slice(0, 50)}`, resumeFile);
-    }
-  }
-
-  const templatePatterns = [
-    /明确[^。；]{0,12}(权利义务|责任)/,
-    /有效防范[^。；]{0,8}风险/,
-    /为业务提供[^。；]{0,8}支持/,
-    /确保[^。；]{0,8}合规/,
-    /提升[^。；]{0,8}效率/,
-    /推动[^。；]{0,8}落地/,
-    /熟悉[^。；]{0,10}(事务|业务)/,
-    /具备较强的/
-  ];
-  const templateHits = bullets.filter((bullet) => templatePatterns.some((pattern) => pattern.test(bullet)));
-  if (templateHits.length) {
-    add('warn', 'template-phrase', `有 ${templateHits.length} 条含“明确权利义务/有效防范风险/熟悉事务”等万能句，逐条改成具体事实。`, resumeFile);
-  }
-
-  const actionVerbs = ['识别', '提出', '配合', '推进', '推动', '梳理', '优化', '明确', '确保', '建立', '完善', '分析', '协调', '落实', '支持', '负责', '参与', '协助'];
-  const overloaded = bullets.filter((bullet) => actionVerbs.reduce((n, verb) => n + (bullet.includes(verb) ? 1 : 0), 0) >= 3);
-  if (overloaded.length) {
-    add('warn', 'action-overload', `有 ${overloaded.length} 条一句话压了 3 个以上动作，拆开或删掉非核心动作。`, resumeFile);
+  for (const issue of findNaturalLanguageIssues(bullets)) {
+    const severity = issue.code === 'internal-review-language' ? 'fail' : 'warn';
+    add(severity, issue.code, `${issue.message} ${issue.excerpt}`, `${resumeFile}#${issue.bulletIndex}`);
   }
 
   return {
