@@ -25,6 +25,13 @@ for (const moduleName of ["SEARCH-BRIEF", "SEARCHRUN-CONTRACT", "CHANNEL-ADAPTER
 }
 if (!main.includes("**导航**")) errors.push("job-search.md missing navigation");
 
+const statusLines = main.split(/\r?\n/).filter((line) => /状态只用|状态固定|current_status:/.test(line));
+for (const line of statusLines) {
+  const definition = line.split("。")[0];
+  if (/待投|已关闭|暂缓|待跟进|无反馈关闭/.test(definition)) errors.push(`job-search.md has legacy status: ${definition}`);
+  if (/面试(?!中)/.test(definition)) errors.push(`job-search.md has legacy status: ${definition}`);
+}
+
 if (errors.length) {
   console.log("FAIL job-search-runbook");
   for (const error of errors) console.log("ERROR " + error);

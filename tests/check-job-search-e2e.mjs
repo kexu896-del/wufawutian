@@ -34,7 +34,10 @@ assert.equal(
   "parent group must not merge with subsidiary"
 );
 assert.equal(
-  sameJob({ ...raw[0], duty_tags: ["contract_review"] }, { ...raw[1], duty_tags: ["litigation"] }),
+  sameJob(
+    { ...raw[0], duty_tags: ["contract_review", "litigation"] },
+    { ...raw[1], duty_tags: ["contract_review", "labor"] }
+  ),
   false,
   "one overlapping duty tag must not merge"
 );
