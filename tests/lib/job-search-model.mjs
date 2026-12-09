@@ -65,6 +65,9 @@ function classify(job, brief) {
   if (job.applied_at && !job.last_feedback) {
     return { current_status: '已投', action: null, next_action: '12-12 跟进/关闭判断', close_reason: '' };
   }
+  if (!job.employer_legal_name || job.employer_status === '待核实' || job.jd_complete === false) {
+    return { current_status: '待处理', action: '先核实再投', next_action: '核实用工主体/原 JD', close_reason: '' };
+  }
   if (job.job_category === 'adjacent') {
     return { current_status: '待处理', action: '先核实再投', next_action: '先核验岗位与法学依据', close_reason: '' };
   }
