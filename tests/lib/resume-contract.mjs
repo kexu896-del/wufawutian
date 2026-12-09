@@ -75,12 +75,12 @@ export function validateNarrative(text) {
   const design = frontMatter(text);
   const narrative = parseNarrative(text);
   const issues = [];
-  const add = (code, field, message, card = '') => {
-    issues.push({ code, field, card, severity: 'error', message });
+  const add = (code, field, message, card = '', severity = 'warn') => {
+    issues.push({ code, field, card, severity, message });
   };
 
   if (design.schema !== 'design-intent/v2') {
-    add('legacy-design-intent', 'schema', '旧包仍是 design-intent/v1；新包必须使用 design-intent/v2。');
+    add('legacy-design-intent', 'schema', '旧包仍是 design-intent/v1；新包必须使用 design-intent/v2。', '', 'error');
     return { design, narrative, issues };
   }
 
@@ -117,7 +117,7 @@ export function validateNarrative(text) {
       add('missing-decompression', 'narrative.decompression', `主证据 ${ref} 没有语境解压。`, ref);
       continue;
     }
-    for (const key of ['context', 'action', 'judgment', 'result', 'boundary']) {
+    for (const key of ['context', 'action', 'judgment']) {
       if (!detail[key] || detail[key].trim().length < 2) {
         add('decompression-field-missing', `narrative.decompression.${key}`, `主证据 ${ref} 缺少 ${key}。`, ref);
       }

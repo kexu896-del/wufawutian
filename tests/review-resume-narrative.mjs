@@ -18,7 +18,7 @@ export function reviewPackage(inputDir) {
   }
   const contract = validateNarrative(designText);
   for (const issue of contract.issues) {
-    add('fail', issue.code, issue.message, issue.card || issue.field);
+    add(issue.severity === 'error' ? 'fail' : 'warn', issue.code, issue.message, issue.card || issue.field);
   }
   const primary = contract.narrative.primary_evidence || [];
 
@@ -98,6 +98,35 @@ export function reviewPackage(inputDir) {
     }
   }
 
+  const abstractTerms = ['风险识别', '风险分配', '责任衔接', '业务赋能', '管理闭环', '流程优化', '体系建设', '推进落地', '相关程序', '相关事项', '综合能力', '专业能力'];
+  for (const bullet of bullets) {
+    const hits = abstractTerms.filter((term) => bullet.includes(term));
+    if (hits.length >= 2) {
+      add('warn', 'abstract-noun-density', `抽象名词密度偏高（${hits.join('、')}）：${bullet.slice(0, 50)}`, resumeFile);
+    }
+  }
+
+  const templatePatterns = [
+    /明确[^。；]{0,12}(权利义务|责任)/,
+    /有效防范[^。；]{0,8}风险/,
+    /为业务提供[^。；]{0,8}支持/,
+    /确保[^。；]{0,8}合规/,
+    /提升[^。；]{0,8}效率/,
+    /推动[^。；]{0,8}落地/,
+    /熟悉[^。；]{0,10}(事务|业务)/,
+    /具备较强的/
+  ];
+  const templateHits = bullets.filter((bullet) => templatePatterns.some((pattern) => pattern.test(bullet)));
+  if (templateHits.length) {
+    add('warn', 'template-phrase', `有 ${templateHits.length} 条含“明确权利义务/有效防范风险/熟悉事务”等万能句，逐条改成具体事实。`, resumeFile);
+  }
+
+  const actionVerbs = ['识别', '提出', '配合', '推进', '推动', '梳理', '优化', '明确', '确保', '建立', '完善', '分析', '协调', '落实', '支持', '负责', '参与', '协助'];
+  const overloaded = bullets.filter((bullet) => actionVerbs.reduce((n, verb) => n + (bullet.includes(verb) ? 1 : 0), 0) >= 3);
+  if (overloaded.length) {
+    add('warn', 'action-overload', `有 ${overloaded.length} 条一句话压了 3 个以上动作，拆开或删掉非核心动作。`, resumeFile);
+  }
+
   return {
     package: root,
     resume: resumeFile || null,
@@ -111,7 +140,9 @@ export function reviewPackage(inputDir) {
       '一个不了解你行业的人，读完主证据，能不能说出业务场景、你做了什么、结果到哪？',
       '主证据里有没有你的判断，而不只是“审核/跟进/协助”？',
       '主证据的结果和边界有没有写清；没确认的结果有没有被写成已实现？',
-      '非主证据是否明显更短；有没有两条在抢同一个重点？'
+      '非主证据是否明显更短；有没有两条在抢同一个重点？',
+      '代表案例、核心职责、辅助职责是否分开；普通职责有没有被强行扩成完整故事？',
+      '正文有没有把“待确认增强项”混进来；数字/角色是否只有一个标准说法？'
     ]
   };
 }

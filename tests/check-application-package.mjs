@@ -123,7 +123,7 @@ for (const heading of ['## 阅读路径', '## 版式理由']) {
 if (intentSchema === 'design-intent/v2') {
   const contract = validateNarrative(intent);
   for (const issue of contract.issues) {
-    errors.push(`design-intent/v2 ${issue.code}: ${issue.message}`);
+    if (issue.severity === 'error') errors.push(`design-intent/v2 ${issue.code}: ${issue.message}`);
   }
   const primary = contract.narrative.primary_evidence || [];
   const roles = contract.narrative.evidence_roles || [];

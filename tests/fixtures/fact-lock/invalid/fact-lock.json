@@ -1,0 +1,9 @@
+{
+  "facts": [
+    {
+      "key": "litigation_count",
+      "approved": "近100件",
+      "forbidden": ["100余件", "超过100件"]
+    }
+  ]
+}

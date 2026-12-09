@@ -1,0 +1,14 @@
+{
+  "facts": [
+    {
+      "key": "litigation_count",
+      "approved": "近100件",
+      "forbidden": ["100余件", "超过100件"]
+    },
+    {
+      "key": "labor_case_role",
+      "approved": "独立处理应诉、出庭及上诉",
+      "forbidden": ["公司代理人出庭", "全程主导"]
+    }
+  ]
+}

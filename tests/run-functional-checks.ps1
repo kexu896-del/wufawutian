@@ -67,7 +67,7 @@ $ncOut = & node (Join-Path $root 'tests\lib\resume-contract.test.mjs') 2>&1
 $ncCode = $LASTEXITCODE
 $ncText = ($ncOut | Out-String).Trim()
 if ($ncCode -ne 0) { Write-Host $ncText }
-$ncStatus = if ($ncCode -eq 0 -and $ncText -match 'SUMMARY: 5/5 passed') { 'PASS' } else { 'FAIL' }
+$ncStatus = if ($ncCode -eq 0 -and $ncText -match 'SUMMARY: 6/6 passed') { 'PASS' } else { 'FAIL' }
 Add-Result 'narrative contract tests' $ncStatus ($(if ($ncStatus -eq 'PASS') { 'validateNarrative red-green slices' } else { $ncText }))
 
 $nrOut = & node (Join-Path $root 'tests\review-resume-narrative.mjs') (Join-Path $root 'tests\fixtures\application-package-v2') 2>&1
@@ -81,7 +81,7 @@ $nrTestOut = & node (Join-Path $root 'tests\review-resume-narrative.test.mjs') 2
 $nrTestCode = $LASTEXITCODE
 $nrTestText = ($nrTestOut | Out-String).Trim()
 if ($nrTestCode -ne 0) { Write-Host $nrTestText }
-$nrTestStatus = if ($nrTestCode -eq 0 -and $nrTestText -match 'SUMMARY: 5/5 passed') { 'PASS' } else { 'FAIL' }
+$nrTestStatus = if ($nrTestCode -eq 0 -and $nrTestText -match 'SUMMARY: 8/8 passed') { 'PASS' } else { 'FAIL' }
 Add-Result 'narrative review tests' $nrTestStatus ($(if ($nrTestStatus -eq 'PASS') { 'hard fail / warning fixtures' } else { $nrTestText }))
 
 # 5) Skill entry contract
@@ -115,6 +115,14 @@ $crText = ($crOut | Out-String).Trim()
 if ($crCode -ne 0) { Write-Host $crText }
 $crStatus = if ($crCode -eq 0 -and $crText -match '^PASS company-research') { 'PASS' } else { 'FAIL' }
 Add-Result 'company research' $crStatus ($(if ($crStatus -eq 'PASS') { 'job/business/location/public-info + half-page' } else { $crText }))
+
+# 5e) Fact lock cross-file consistency
+$flValid = & node (Join-Path $root 'tests\check-fact-lock.mjs') (Join-Path $root 'tests\fixtures\fact-lock\valid') 2>&1
+$flValidCode = $LASTEXITCODE
+$flInvalid = & node (Join-Path $root 'tests\check-fact-lock.mjs') (Join-Path $root 'tests\fixtures\fact-lock\invalid') 2>&1
+$flInvalidCode = $LASTEXITCODE
+$flStatus = if ($flValidCode -eq 0 -and $flInvalidCode -eq 1) { 'PASS' } else { 'FAIL' }
+Add-Result 'fact lock' $flStatus ($(if ($flStatus -eq 'PASS') { 'approved values pass; forbidden variants rejected' } else { "valid=$flValidCode invalid=$flInvalidCode" }))
 
 # 6) Installed package static check and entry hash
 $install = Join-Path $env:USERPROFILE '.config\opencode\skills\legal-career-advisor'

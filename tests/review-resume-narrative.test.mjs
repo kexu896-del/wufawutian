@@ -40,22 +40,23 @@ run('positive package has no hard finding', () => {
   assert.ok(result.manual_checks.length >= 3);
 });
 
-run('missing differentiation is a hard finding', () => {
+run('missing differentiation is only a warning', () => {
   const dir = caseDir();
   try {
     removeLine(path.join(dir, 'design-intent.md'), 'differentiation:');
     const result = reviewPackage(dir);
-    assert.equal(result.summary.fail > 0, true);
-    assert.ok(result.findings.some((f) => f.code === 'missing-differentiation'));
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.ok(result.findings.some((f) => f.code === 'missing-differentiation' && f.severity === 'warn'));
   } finally { close(dir); }
 });
 
-run('missing primary is a hard finding', () => {
+run('missing primary is only a warning', () => {
   const dir = caseDir();
   try {
     removeLine(path.join(dir, 'design-intent.md'), 'primary_evidence:');
     const result = reviewPackage(dir);
-    assert.ok(result.findings.some((f) => f.code === 'missing-primary'));
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.ok(result.findings.some((f) => f.code === 'missing-primary' && f.severity === 'warn'));
   } finally { close(dir); }
 });
 
@@ -65,6 +66,41 @@ run('primary not in Bullet trace is a hard finding', () => {
     mutate(path.join(dir, 'review_v1.md'), '| B1 | 工作经历第 1 条 | 参与合同审阅与履约跟踪 | PROJ-EX-001 |', '| B1 | 工作经历第 1 条 | 参与合同审阅与履约跟踪 | CAP-EX-002 |');
     const result = reviewPackage(dir);
     assert.ok(result.findings.some((f) => f.code === 'primary-not-traced'));
+  } finally { close(dir); }
+});
+
+run('result and boundary are optional in decompression', () => {
+  const dir = caseDir();
+  try {
+    removeLine(path.join(dir, 'design-intent.md'), 'result:');
+    removeLine(path.join(dir, 'design-intent.md'), 'boundary:');
+    const result = reviewPackage(dir);
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.equal(result.findings.some((f) => f.code === 'decompression-field-missing'), false);
+  } finally { close(dir); }
+});
+
+run('missing judgment is a warning, not a hard block', () => {
+  const dir = caseDir();
+  try {
+    removeLine(path.join(dir, 'design-intent.md'), 'judgment:');
+    const result = reviewPackage(dir);
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.ok(result.findings.some((f) => f.code === 'decompression-field-missing' && f.severity === 'warn'));
+  } finally { close(dir); }
+});
+
+run('abstract nouns and template phrases are warnings', () => {
+  const dir = caseDir();
+  try {
+    fs.appendFileSync(
+      path.join(dir, 'resume_v1.md'),
+      '\n- 识别上下游合同风险错配，提出责任衔接建议，配合采购部门推进确认程序，明确各方权利义务并有效防范法律风险。\n',
+      'utf8'
+    );
+    const result = reviewPackage(dir);
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.ok(result.findings.some((f) => f.severity === 'warn' && ['abstract-noun-density', 'template-phrase', 'action-overload'].includes(f.code)));
   } finally { close(dir); }
 });
 
