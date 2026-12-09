@@ -113,7 +113,15 @@ if (!Array.isArray(reviewLinks)) {
     if (link && !/^https?:\/\//.test(String(link.url || ""))) errors.push(`${where}.url: must be http(s)`);
     if (!link || !String(link.source || "").trim()) errors.push(`${where}.source: missing`);
     if (!link || !String(link.retrieved_at || "").trim()) errors.push(`${where}.retrieved_at: missing`);
-    if (!link || link.status !== "user_confirm") errors.push(`${where}.status: must be user_confirm`);
+    if (!link || !["user_confirm", "user_confirmed_none"].includes(link.status)) {
+      errors.push(`${where}.status: must be user_confirm or user_confirmed_none`);
+    }
+    if (link && link.status === "user_confirm" && link.verification_status !== "unverified") {
+      errors.push(`${where}.verification_status: user_confirm must be unverified`);
+    }
+    if (link && link.status === "user_confirm" && !["unreadable", "not_attempted"].includes(link.attachment_status)) {
+      errors.push(`${where}.attachment_status: user_confirm needs unreadable/not_attempted`);
+    }
     if (link && link.url && reviewUrls.has(link.url)) errors.push(`${where}.url: duplicate`);
     if (link && link.url) reviewUrls.add(link.url);
   }

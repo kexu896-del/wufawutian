@@ -101,6 +101,10 @@ source: 简历 PDF + 用户口述
 - BOSS 只有登录页已打开、用户明确不看或无法登录时才可 `manual`，且 `next_action: none`；不得未打开就写 `manual`。
 - 公众号正文或附件不可读时，输出 `review_links[]`：`company` / `title` / `url` / `source` / `retrieved_at` / `status: user_confirm`；每条必须有 http(s) 原链接，不能只写公司名。
 - `review_links` 是“请用户自己下载岗位表确认”的公告链接，不是岗位线索，不计入 `leads`，也不能写成“已确认有法务岗”。
+- 招聘公告有岗位表/计划表附件但无法读取时，必须进入 `review_links`，`status: user_confirm`、`verification_status: unverified`、`attachment_status: unreadable`；**不得写“无法务岗/无相关岗位”**。
+- 用户回复“没有相关岗位”后，`status: user_confirmed_none`，从待核队列结束；来源写“用户核实无相关岗位”，不写“AI 已核实”。
+- 用户粘贴岗位信息或截图后，直接按现有线索处理：提取岗位、主体、地点、职责、要求、时间；缺失标待确认，走 `employer_legal_name`、标题归一、`duty_tags`、状态和去重，不要求重新搜。
+- 公告过期与岗位内容分开判断：`招聘时效: 已过期` 不等于 `无法务岗`；过期公告不进当前推荐，岗位内容仍可标“未核实”。
 - 输出必须带渠道覆盖表；用户不需要再问“渠道全不全”。
 
 **日期门**

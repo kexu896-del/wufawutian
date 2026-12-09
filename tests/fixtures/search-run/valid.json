@@ -78,7 +78,9 @@
       "source": "公众号",
       "retrieved_at": "2026-11-23",
       "status": "user_confirm",
-      "note": "附件岗位表待用户下载后确认有无法务岗"
+      "note": "附件岗位表待用户下载后确认有无法务岗",
+      "verification_status": "unverified",
+      "attachment_status": "not_attempted"
     }
   ]
 }

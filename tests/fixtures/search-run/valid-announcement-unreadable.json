@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "brief": { "roles": ["法务"], "city": "南京", "salary_floor": "10K", "window_days": 30 },
+  "channels": [
+    { "name": "智联", "status": "done", "reason": "", "pages": 1, "leads": 0 },
+    { "name": "猎聘", "status": "done", "reason": "", "pages": 1, "leads": 0 },
+    { "name": "51job", "status": "done", "reason": "", "pages": 1, "leads": 0 },
+    { "name": "公众号", "status": "blocked", "reason": "岗位表附件未读取", "pages": 0, "leads": 0 },
+    { "name": "BOSS", "status": "login", "reason": "登录页已打开，等用户验证", "pages": 0, "leads": 0, "entry_url": "https://www.zhipin.com/web/user/", "next_action": "open_login_page" }
+  ],
+  "leads": [],
+  "review_links": [
+    {
+      "company": "某省属国企",
+      "title": "2026 年度公开招聘公告",
+      "url": "https://example.com/notice/attach",
+      "source": "公众号",
+      "retrieved_at": "2026-12-09",
+      "status": "user_confirm",
+      "verification_status": "unverified",
+      "attachment_status": "unreadable",
+      "note": "公告有岗位表附件，未能读取；不得判定无法务岗"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-param(
+﻿param(
   [switch]$WithPdf
 )
 
@@ -189,7 +189,7 @@ $checks += @(
     Name = 'search run'
     Command = { node (Join-Path $root 'tests\check-search-run-fixtures.mjs') }
     Pattern = '^PASS search-run-fixtures'
-    PassDetail = 'valid passes; 6 invalid rejected'
+    PassDetail = '4 valid; 6 invalid rejected'
   },
   @{
     Name = 'job search runbook'
@@ -282,3 +282,4 @@ $skipped = @($results | Where-Object { $_.Status -eq 'SKIP' }).Count
 $overall = if ($failed) { 'FAIL' } else { 'PASS' }
 Write-Host ("RESULT: {0} ({1} passed, {2} failed, {3} skipped)" -f $overall, $passed, $failed, $skipped)
 if ($failed) { exit 1 } else { exit 0 }
+
