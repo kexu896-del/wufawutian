@@ -97,6 +97,10 @@ Invoke-Check -Name 'search run' -Pattern '^PASS search-run-fixtures' -PassDetail
   node (Join-Path $root 'tests\check-search-run-fixtures.mjs')
 }
 
+Invoke-Check -Name 'job search runbook' -Pattern '^PASS job-search-runbook' -PassDetail 'stable rules; dated records moved; navigation/modules' -Command {
+  node (Join-Path $root 'tests\check-job-search-runbook.mjs')
+}
+
 Invoke-Check -Name 'company research' -Pattern '^PASS company-research' -PassDetail 'job/business/location/public-info + half-page' -Command {
   node (Join-Path $root 'tests\check-company-research.mjs')
 }

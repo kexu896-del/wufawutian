@@ -8,7 +8,7 @@ description: >
   岗位匹配、定制简历、面试准备、谈薪、薪资谈判、职业档案更新、岗位搜索、找工作。
 license: MIT
 metadata:
-  version: "0.9.89"
+  version: "0.9.90"
   language: zh-CN
   status: core-stable
   display-name: 无法无天｜法律人的职业资产与成长顾问
@@ -114,6 +114,7 @@ metadata:
 | JD 定向投递包 | [application-package.md](references/application-package.md) |
 | 招聘官快筛、经历价值提炼、ATS、职业定位、面试模拟、投递前审计 | [recruiter-review.md](references/recruiter-review.md) |
 | 岗位搜索、渠道、线索 | [job-search.md](references/job-search.md) |
+| 渠道实时故障/最近实测 | [job-search-runbook.md](references/job-search-runbook.md)（只在查渠道状态时读） |
 | 质量门与审查状态 | [quality-gates.md](references/quality-gates.md) |
 | 训练、作品、真实经验 | [training-rubrics.md](references/training-rubrics.md)、[portfolio-policy.md](references/portfolio-policy.md) |
 | 简历交付、编辑、内容、样式、视觉 | [resume-delivery.md](references/resume-delivery.md)、[resume-editor.md](references/resume-editor.md)、[resume-content-quality.md](references/resume-content-quality.md)、[resume-style-guide.md](references/resume-style-guide.md)、[resume-visual-quality.md](references/resume-visual-quality.md) |
