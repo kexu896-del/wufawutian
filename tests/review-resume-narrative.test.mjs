@@ -60,12 +60,13 @@ run('missing primary is only a warning', () => {
   } finally { close(dir); }
 });
 
-run('primary not in Bullet trace is a hard finding', () => {
+run('primary not in Bullet trace is only a warning', () => {
   const dir = caseDir();
   try {
     mutate(path.join(dir, 'review_v1.md'), '| B1 | 工作经历第 1 条 | 参与合同审阅与履约跟踪 | PROJ-EX-001 |', '| B1 | 工作经历第 1 条 | 参与合同审阅与履约跟踪 | CAP-EX-002 |');
     const result = reviewPackage(dir);
-    assert.ok(result.findings.some((f) => f.code === 'primary-not-traced'));
+    assert.equal(result.summary.fail, 0, JSON.stringify(result.findings, null, 2));
+    assert.ok(result.findings.some((f) => f.code === 'primary-not-traced' && f.severity === 'warn'));
   } finally { close(dir); }
 });
 

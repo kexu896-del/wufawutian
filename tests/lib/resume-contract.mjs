@@ -71,6 +71,9 @@ export function parseNarrative(text) {
   return out;
 }
 
+export const PRIMARY_REQUIRED_FIELDS = ['context', 'action', 'judgment'];
+export const PRIMARY_OPTIONAL_FIELDS = ['result', 'boundary'];
+
 export function validateNarrative(text) {
   const design = frontMatter(text);
   const narrative = parseNarrative(text);
@@ -117,7 +120,7 @@ export function validateNarrative(text) {
       add('missing-decompression', 'narrative.decompression', `主证据 ${ref} 没有语境解压。`, ref);
       continue;
     }
-    for (const key of ['context', 'action', 'judgment']) {
+    for (const key of PRIMARY_REQUIRED_FIELDS) {
       if (!detail[key] || detail[key].trim().length < 2) {
         add('decompression-field-missing', `narrative.decompression.${key}`, `主证据 ${ref} 缺少 ${key}。`, ref);
       }

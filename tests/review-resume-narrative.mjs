@@ -59,12 +59,12 @@ export function reviewPackage(inputDir) {
   for (const ref of primary) {
     const row = traceRowFor(ref);
     if (!row) {
-      add('fail', 'primary-not-traced', `主证据 ${ref} 没有出现在 Bullet trace 中，无法证明已写进简历。`, ref);
+      add('warn', 'primary-not-traced', `主证据 ${ref} 没有出现在 Bullet trace 中；确认是否还没写进简历。`, ref);
       continue;
     }
     const index = bulletIndexFor(row);
     if (!index || index > bullets.length) {
-      add('fail', 'primary-trace-location-invalid', `主证据 ${ref} 的 Bullet trace 位置无法对应到实际 bullet。`, ref);
+      add('warn', 'primary-trace-location-invalid', `主证据 ${ref} 的 Bullet trace 位置无法对应到实际 bullet。`, ref);
       continue;
     }
     if (index > 1) {

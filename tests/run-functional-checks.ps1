@@ -101,6 +101,14 @@ Invoke-Check -Name 'interview speaking' -Pattern '^PASS interview-speaking' -Pas
   node (Join-Path $root 'tests\check-interview-speaking.mjs')
 }
 
+Invoke-Check -Name 'resume gate contract' -Pattern '^PASS resume-gate-contract' -PassDetail 'single source; 4 links; no redefined severity' -Command {
+  node (Join-Path $root 'tests\check-resume-gate-contract.mjs')
+}
+
+Invoke-Check -Name 'resume gate behavior' -Pattern '^PASS resume-gate-contract behavior' -PassDetail 'context/action/judgment required; result/boundary optional' -Command {
+  node (Join-Path $root 'tests\check-resume-gate-contract.test.mjs')
+}
+
 # 5e) Fact lock (special: valid must pass and invalid must fail)
 $flValid = & node (Join-Path $root 'tests\check-fact-lock.mjs') (Join-Path $root 'tests\fixtures\fact-lock\valid') 2>&1
 $flValidCode = $LASTEXITCODE

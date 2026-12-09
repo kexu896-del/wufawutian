@@ -95,12 +95,9 @@ narrative:
 - `density`：`compact | balanced | airy`；`page_budget`：1–3；`color_mode`：`block | line`。
 - `template` 必须使用工作台现有版式 ID：`standard | stable-band | career-index | project-focus | formal-document | minimal-space`。
 - `must_keep` 至少一项，且必须已经出现在 `selected-cards.md`；只写卡片 ID，不复制事实。
-- `narrative.differentiation`：可选；有代表案例时用一句话说明“为什么选你”，必须能被 `primary_evidence` 支撑，不写无证据评价。没有代表案例时允许留空，不硬造差异化。
-- `narrative.primary_evidence`：0–2 张卡片；有代表案例时 = 1–2 张，且必须是 `must_keep` 的子集；没有代表案例时可以为空。
-- `narrative.evidence_roles`：有 `primary_evidence` 时才要求；列出 `primary`、`supporting` 或 `omit`；`reason` 写选择理由而不是复述事实。
-- `narrative.decompression`：只要求每张 `primary` 写业务场景、本人动作、关键判断（context/action/judgment）；`result`、`boundary` 有确认才写，没有不补；`supporting` 可按需写 2–3 句；`omit` 不展开。
+- `narrative` 字段是数据结构，不代表每个字段都必须填：`differentiation` 可留空；`primary_evidence` 可为 0–2 张；有主证据时才写 `evidence_roles`；`decompression` 的 `result`、`boundary` 可为空。
+- `primary` 的最低字段、条目类型、硬失败与提醒，统一按 [resume-gate-contract.md](resume-gate-contract.md) 执行；本文件只保留数据结构，不重复定义严重级别。
 - 不为尚未实现的 B/C/D 预埋字段；等真有消费者时按 schema 版本增加，避免空接口冒充能力。
-- 缺少 `differentiation`、`primary_evidence` 或完整解压时，**只提醒，不再阻断正式投递**；代表案例不是每份简历的必需品。真正阻断的是事实冲突、归属扩大、未确认结果进入正文。
 - 候选增强项单独放 `## 候选增强项（待确认，不进入正文）`；正文只放确认事实，不能先写入再附核对清单。
 - 设计意图可以在 JD 分析后先起草，选卡后再补 `must_keep` 与 `narrative`；定稿后才进入排版。
 - 用户改变读者、篇幅或版式目标时，先改设计意图，再改简历；不得先套版式再倒推内容。
