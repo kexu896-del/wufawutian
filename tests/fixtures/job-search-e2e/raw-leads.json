@@ -241,5 +241,59 @@
       "litigation",
       "compliance"
     ]
+  },
+  {
+    "id": "L10",
+    "company": "某大型投资公司（猎头代招）",
+    "employer_legal_name": "",
+    "canonical_company_group": "某大型投资公司",
+    "title": "法务合规岗",
+    "city": "南京",
+    "source": "BOSS",
+    "source_url": "https://example.com/boss/l10",
+    "posted_at": "2026-12-01",
+    "jd_status": "open",
+    "salary_min": 25,
+    "salary_max": 35,
+    "salary_text": "25-35K",
+    "duties": [
+      "投资尽调",
+      "合规",
+      "合同审核"
+    ],
+    "duty_tags": [
+      "investment",
+      "compliance",
+      "contract_review"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "employer_status": "待核实"
+  },
+  {
+    "id": "L11",
+    "company": "江苏凯基生物技术股份有限公司",
+    "employer_legal_name": "江苏凯基生物技术股份有限公司",
+    "canonical_company_group": "江苏凯基生物",
+    "title": "法务",
+    "city": "南京",
+    "source": "智联",
+    "source_url": "https://example.com/zhaopin/l11",
+    "posted_at": "2026-12-01",
+    "jd_status": "open",
+    "salary_min": 12,
+    "salary_max": 16,
+    "salary_text": "12-16K",
+    "duties": [
+      "合同审核",
+      "合规"
+    ],
+    "duty_tags": [
+      "contract_review",
+      "compliance"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "jd_complete": false
   }
 ]

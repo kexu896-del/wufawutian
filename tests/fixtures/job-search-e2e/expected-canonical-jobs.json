@@ -128,6 +128,38 @@
       "action": null,
       "next_action": "12-12 问面试结果",
       "close_reason": ""
+    },
+    {
+      "canonical_key": "某大型投资公司（猎头代招）|法务合规岗|南京",
+      "company": "某大型投资公司（猎头代招）",
+      "employer_legal_name": "某大型投资公司（猎头代招）",
+      "canonical_company_group": "某大型投资公司",
+      "title": "法务合规岗",
+      "city": "南京",
+      "sources": [
+        "BOSS"
+      ],
+      "posted_at": "2026-12-01",
+      "current_status": "待处理",
+      "action": "先核实再投",
+      "next_action": "核实用工主体/原 JD",
+      "close_reason": ""
+    },
+    {
+      "canonical_key": "江苏凯基生物技术股份有限公司|法务|南京",
+      "company": "江苏凯基生物技术股份有限公司",
+      "employer_legal_name": "江苏凯基生物技术股份有限公司",
+      "canonical_company_group": "江苏凯基生物技术",
+      "title": "法务",
+      "city": "南京",
+      "sources": [
+        "智联"
+      ],
+      "posted_at": "2026-12-01",
+      "current_status": "待处理",
+      "action": "先核实再投",
+      "next_action": "核实用工主体/原 JD",
+      "close_reason": ""
     }
   ]
 }
