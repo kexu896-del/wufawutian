@@ -33,4 +33,13 @@ assert.equal(
   false,
   "parent group must not merge with subsidiary"
 );
+assert.equal(
+  sameJob({ ...raw[0], duty_tags: ["contract_review"] }, { ...raw[1], duty_tags: ["litigation"] }),
+  false,
+  "one overlapping duty tag must not merge"
+);
+assert.equal(sameJob(raw[0], raw[1]), true, "normalized title with location suffix should merge");
+const firstBatch = { ...raw[0], first_seen_at: "2026-12-09", search_run_id: "SR-20261209-01" };
+const secondBatch = { ...raw[0], first_seen_at: "2026-12-15", search_run_id: "SR-20261215-01" };
+assert.equal(makeJobId(firstBatch), makeJobId(secondBatch), "job_id must ignore batch dates");
 console.log(`PASS job-search-e2e: ${result.canonical_jobs.length} jobs, ${Object.keys(result.actions).length} action queues, ${result.quality.duplicates_merged} merged`);

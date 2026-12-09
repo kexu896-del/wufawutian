@@ -37,10 +37,7 @@ export function sameJob(a, b) {
   if (normalizeTitle(a.title) !== normalizeTitle(b.title)) return false;
   const tagsA = new Set(a.duty_tags || []);
   const tagOverlap = (b.duty_tags || []).filter((tag) => tagsA.has(tag)).length;
-  if (tagOverlap < 2) return false;
-  const dutiesA = new Set(a.duties || []);
-  const dutyOverlap = (b.duties || []).filter((duty) => dutiesA.has(duty)).length;
-  return dutyOverlap >= 2 || tagOverlap >= 2;
+  return tagOverlap >= 2;
 }
 
 function daysBetween(a, b) {
@@ -54,13 +51,13 @@ function classify(job, brief) {
   const windowDays = Number(brief.window_days ?? brief.brief?.window_days ?? 30);
   const age = daysBetween(brief.run_date, job.posted_at);
   if (age > windowDays) {
-    return { current_status: '已结束', action: '暂不投入', next_action: '', close_reason: '过期' };
+    return { current_status: '已结束', action: null, next_action: '', close_reason: '已过期' };
   }
   if (job.industry_required && job.industry_match === false) {
-    return { current_status: '已结束', action: '暂不投入', next_action: '', close_reason: '硬门槛' };
+    return { current_status: '已结束', action: null, next_action: '', close_reason: '条件不符' };
   }
   if (job.job_category === 'adjacent' && job.legal_basis === '专业不限') {
-    return { current_status: '已结束', action: '暂不投入', next_action: '', close_reason: '不匹配' };
+    return { current_status: '已结束', action: null, next_action: '', close_reason: '不匹配' };
   }
   if (job.interview_at) {
     return { current_status: '面试中', action: null, next_action: '12-12 问面试结果', close_reason: '' };
@@ -129,8 +126,8 @@ export function runJobSearch(rawLeads, brief) {
       raw_leads: rawLeads.length,
       canonical_jobs: canonical.length,
       duplicates_merged: rawLeads.length - canonical.length,
-      expired_excluded: canonical.filter((job) => job.close_reason === '过期').length,
-      hard_gate_excluded: canonical.filter((job) => ['硬门槛', '不匹配'].includes(job.close_reason)).length,
+      expired_excluded: canonical.filter((job) => job.close_reason === '已过期').length,
+      hard_gate_excluded: canonical.filter((job) => ['条件不符', '不匹配'].includes(job.close_reason)).length,
       unverified: canonical.filter((job) => job.next_action.includes('打开原 JD')).length
     }
   };

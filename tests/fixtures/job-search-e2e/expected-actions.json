@@ -29,9 +29,9 @@
       ],
       "posted_at": "2026-10-01",
       "current_status": "已结束",
-      "action": "暂不投入",
+      "action": null,
       "next_action": "",
-      "close_reason": "过期"
+      "close_reason": "已过期"
     },
     {
       "canonical_key": "南京青禾数据科技有限公司|法务|南京",
@@ -61,9 +61,9 @@
       ],
       "posted_at": "2026-11-25",
       "current_status": "已结束",
-      "action": "暂不投入",
+      "action": null,
       "next_action": "",
-      "close_reason": "硬门槛"
+      "close_reason": "条件不符"
     },
     {
       "canonical_key": "南京云帆软件有限公司|合同管理专员|南京",
@@ -93,7 +93,7 @@
       ],
       "posted_at": "2026-11-26",
       "current_status": "已结束",
-      "action": "暂不投入",
+      "action": null,
       "next_action": "",
       "close_reason": "不匹配"
     },
@@ -133,11 +133,6 @@
   "actions": {
     "立即投递": [
       "南京云杉科技有限公司|法务专员"
-    ],
-    "暂不投入": [
-      "南京松柏制造有限公司|法务",
-      "南京济康医药有限公司|法务",
-      "南京星野贸易有限公司|商务专员"
     ],
     "先核实再投": [
       "南京青禾数据科技有限公司|法务",
