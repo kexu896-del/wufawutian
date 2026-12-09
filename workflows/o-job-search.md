@@ -51,10 +51,10 @@
 
 ### 三个行动队列
 - 立即投：……
-- 先问再投：……
-- 冲刺验证：……
+- 先问再投：……（硬条件差一档但值得尝试的，标“冲刺”放这里）
+- 暂不投入：……
 
-每条写清：初筛风险 / 面试风险 / 入职后风险；岗位表另记 `last_verified_at`、`current_status`、`next_action`。
+每条写清：初筛风险 / 面试风险 / 入职后风险；岗位表另记 `job_id`、`last_verified_at`、`current_status`、`next_action`。同岗跨平台合并，下一轮变化写事件，不覆盖历史。
 
 渠道覆盖表：按 job-search §3.0 的 SearchRun 输出（五渠道 × 状态/结果）。
 

@@ -1,0 +1,14 @@
+{
+  "run_date": "2026-12-09",
+  "brief": {
+    "roles": ["法务", "合同管理", "合规"],
+    "city": "南京",
+    "salary_floor": "10K",
+    "window_days": 30
+  },
+  "candidate": {
+    "legal_experience_years": 4,
+    "industries": ["制造业", "律所金融诉讼"],
+    "has_law_license": true
+  }
+}

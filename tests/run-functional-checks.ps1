@@ -198,6 +198,12 @@ $checks += @(
     PassDetail = 'stable rules; dated records moved; navigation/modules'
   },
   @{
+    Name = 'job search e2e'
+    Command = { node (Join-Path $root 'tests\check-job-search-e2e.mjs') }
+    Pattern = '^PASS job-search-e2e'
+    PassDetail = '8 synthetic jobs; merge, exclude, verify, queue'
+  },
+  @{
     Name = 'company research'
     Command = { node (Join-Path $root 'tests\check-company-research.mjs') }
     Pattern = '^PASS company-research'
