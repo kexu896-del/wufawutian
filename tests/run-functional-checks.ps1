@@ -124,6 +124,14 @@ $flInvalidCode = $LASTEXITCODE
 $flStatus = if ($flValidCode -eq 0 -and $flInvalidCode -eq 1) { 'PASS' } else { 'FAIL' }
 Add-Result 'fact lock' $flStatus ($(if ($flStatus -eq 'PASS') { 'approved values pass; forbidden variants rejected' } else { "valid=$flValidCode invalid=$flInvalidCode" }))
 
+# 5f) Interview speaking contract
+$isOut = & node (Join-Path $root 'tests\check-interview-speaking.mjs') 2>&1
+$isCode = $LASTEXITCODE
+$isText = ($isOut | Out-String).Trim()
+if ($isCode -ne 0) { Write-Host $isText }
+$isStatus = if ($isCode -eq 0 -and $isText -match '^PASS interview-speaking') { 'PASS' } else { 'FAIL' }
+Add-Result 'interview speaking' $isStatus ($(if ($isStatus -eq 'PASS') { 'three layers; first-round limits; story lengths' } else { $isText }))
+
 # 6) Installed package static check and entry hash
 $install = Join-Path $env:USERPROFILE '.config\opencode\skills\legal-career-advisor'
 $python = Get-Command python -ErrorAction SilentlyContinue

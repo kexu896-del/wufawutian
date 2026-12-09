@@ -1,9 +1,9 @@
 {
-  "version": "0.9.86",
+  "version": "0.9.87",
   "status": "core-stable",
-  "skill_sha256": "753D19207EDEF22734BFBB6BA9C1A334063541C997DA01F5335C4AF58B23CDBC",
+  "skill_sha256": "5FB8314B50B6161F2BE40602D39F70898DCF8AFE158C8325E0F54C4C559CC8D1",
   "workbench_sha256": "78840FA959BC8776C930AD418600D501377463350C0957EC6022F4A258FE1EE6",
-  "package_files": 80,
+  "package_files": 81,
   "entry_lines": 140,
   "entry_limit": 150,
   "workbench_tests": "42/42",
