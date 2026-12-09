@@ -8,7 +8,7 @@ description: >
   岗位匹配、定制简历、面试准备、谈薪、薪资谈判、职业档案更新、岗位搜索、找工作。
 license: MIT
 metadata:
-  version: "0.9.90"
+  version: "0.9.91"
   language: zh-CN
   status: core-stable
   display-name: 无法无天｜法律人的职业资产与成长顾问
