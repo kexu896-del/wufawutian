@@ -319,6 +319,10 @@ next_action: 12-17 确认是否重发
 - 覆盖：完整岗位搜索必须包含六个公众号，不能缺项；未搜索写 `not_run`，但不能省略。每号记录 `name / account_id / source_quality / identity_status / result_status / checked_at / evidence_url`；`result_status` 只写 `checked / empty / blocked / not_run`。
 - `identity_status: verified` 必须有可追溯的 `evidence_url`（主页或文章链接），只填 ID 不算已核验；`unverified` 可留空，但不得写成官方号。
 - 未检索不等于没有岗位；无结果写“本轮未发现”；只有 `official_government / official_enterprise` 可写“官方发布”，聚合号只写“发现线索，已回原公告核实”。
+- 正文读取顺序：普通 HTTP → 本地可见浏览器辅助读取 → 公开替代来源 → 用户提供正文/截图。浏览器只在 HTTP 失败后调用，不先开浏览器。
+- 本地浏览器依赖（Playwright/Edge）缺失时自动跳过，不报致命错误，继续公开替代来源；不要求其他用户安装，不把 Playwright 打包进交付包，不使用个人浏览器配置，不提交 Cookie/Token。
+- 浏览器读到正文只是“内容可读”，不等于招聘有效；仍须核对公告日期、报名截止、届别/年限/专业和原公告。旧文章不得直接认定为在招。
+- `read_method` 可选：`direct / browser / fallback / user_provided`。只有现有来源字段无法区分读取方式时才加，不为它改数据模型或批量改 fixture。
 
 ### 4.6 公共渠道
 
