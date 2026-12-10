@@ -192,6 +192,8 @@ material_changes: []         # 薪资/职责/门槛等实质变化
 
 **公告更新**：同一 `announcement_id` 的补充公告、延期、条件变化写入 `announcement_updates`，用 `change_type: new_batch / supplement / deadline_extension / condition_change`；不改历史，不因延期恢复已关闭岗位；新批次可新建 `batch_id`，仍按岗位主体/标题/标签去重。
 
+**岗位表文件**：固定使用桌面 `待选岗位表.xlsx` 这一份，原地更新；历史放同一工作簿的 sheet/事件，不按日期新建“最终版/完整版/五渠道版”等副本。新表第一次迁移后，后续只改这一份。
+
 状态固定为 **4 个**：`待处理 / 已投 / 面试中 / 已结束`。等回复是 `已投`，等面试结果是 `面试中`，不设“暂缓/待跟进/无反馈关闭”等状态；关闭原因放 `close_reason`（无反馈 / 岗位下架 / 已过期 / 本人放弃 / 条件不符 / 不匹配 / 重复合并 / 其他）。
 
 动作只适用于 `待处理`：`立即投递 / 先核实再投`。不投的岗位直接 `current_status: 已结束` + `close_reason`，不设“暂不投入/本轮不投”动作。`已投`、`面试中`、`已结束` 的 `action` 必须为空；下一步写 `next_action`，结束原因写 `close_reason`。状态变化必须写日期和动作，不能只改标签。
@@ -283,6 +285,7 @@ next_action: 12-17 确认是否重发
 - 登录页打开后记 `status: login`，并写 `entry_url` 与 `next_action`；用户登录/验证完成后，再打开 `/web/geek/job` 读列表，读到的岗位按正常线索规则处理。
 - 职位页对普通请求会返回 `{"code":37,"message":"您的环境存在异常."}`；自动化窗口被拦时，改用普通浏览器窗口打开登录页，不伪造环境、不绕过验证码。
 - 只有登录页已打开、用户明确不看或无法登录时，才可记 `manual` / `blocked`，并写清下一步；不得未打开就写“BOSS 看不了”。
+- **每轮必须先打开 BOSS 登录页并尝试登录后搜索**；不能因为上次登录过就跳过打开页面，也不能只搜网页摘要。
 - 薪资被图标遮挡时写 `unknown`，不猜数字；列表可读后逐条打开详情确认。
 
 ### 4.3 猎聘
@@ -291,6 +294,7 @@ next_action: 12-17 确认是否重发
 - `robots.txt` 含 `Disallow: /*?*`，不要自动抓带查询串的搜索页；只在用户已打开的页面里读，或低频打开详情页。
 - 高频访问会被 302 到 `wow.liepin.com/.../transit.html`；遇到即停，标 `blocked`。
 - 猎头代招多，记录时注明“猎头/代招”，核实真实雇主。
+- **每轮必须打开猎聘页面搜索，不能只写 `empty`/`blocked`**；未登录时先打开登录页，由用户完成登录后再搜；登录失败才记 `login/blocked`，并写清已打开的证据。
 
 ### 4.4 前程无忧 51job
 
@@ -314,7 +318,7 @@ next_action: 12-17 确认是否重发
 | 国聚优职网 | `rijejianzhiw` | `non_official_aggregator` |
 | 江苏招聘信息 | `js_zhaokao` | `non_official_aggregator` |
 
-- 顺序：六个号定向搜索 → 通用公众号搜索 → 原公告核验；不新增第六渠道，仍受 3 页/30 条上限。
+- 顺序：六个号定向搜索 → **通用公众号关键词搜索** → 原公告核验；只查六个不算完成公众号渠道，通用搜索必须执行（即使六号已有结果）。不新增第六渠道，仍受 3 页/30 条上限。
 - 身份：名称不等于账号；必须用主页、微信号、主体或文章署名核实。`identity_status` 只写 `verified / unverified`，未核实不得冒充官方号。
 - 覆盖：完整岗位搜索必须包含六个公众号，不能缺项；未搜索写 `not_run`，但不能省略。每号记录 `name / account_id / source_quality / identity_status / result_status / checked_at / evidence_url`；`result_status` 只写 `checked / empty / blocked / not_run`。
 - `identity_status: verified` 必须有可追溯的 `evidence_url`（主页或文章链接），只填 ID 不算已核验；`unverified` 可留空，但不得写成官方号。
