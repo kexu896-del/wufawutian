@@ -74,6 +74,7 @@ for (const url of urls) {
     result.title = data.title;
     result.account = data.account;
     result.publish_time = data.publishTime;
+    result.body = data.content;
     result.body_length = data.content.length;
     if (data.content.length > 100) {
       result.status = "ok";
