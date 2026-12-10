@@ -3,6 +3,7 @@ career-assets/
 
 # Local browser/profile and generated previews.
 _browser/
+.probe-browser/
 
 # Generated release package; rebuild from source, do not commit.
 .release/
