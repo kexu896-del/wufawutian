@@ -189,7 +189,7 @@ $checks += @(
     Name = 'search run'
     Command = { node (Join-Path $root 'tests\check-search-run-fixtures.mjs') }
     Pattern = '^PASS search-run-fixtures'
-    PassDetail = '4 valid; 6 invalid rejected'
+    PassDetail = '5 valid; 8 invalid rejected'
   },
   @{
     Name = 'job search runbook'

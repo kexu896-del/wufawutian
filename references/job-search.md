@@ -303,6 +303,22 @@ next_action: 12-17 确认是否重发
 - 文章可能图片化、旧岗重发或只收录校招。文章发布日期不等于岗位首发日期或有效期；必须回到官方公告、报名页或当前职位详情核对完整 JD、届别、经验要求和截止时间，再决定推荐或剔除。无法核实当前有效性时，不写成已验证推荐。
 - 可用查询式：`site:mp.weixin.qq.com {城市} {岗位} 招聘`、`site:mp.weixin.qq.com {公司名} 招聘`、`{城市} {岗位} 招聘 公众号`。
 
+**重点公众号（默认启用，用户可增删）**
+
+| 公众号 | 公众号 ID | 来源质量 |
+| --- | --- | --- |
+| 江苏国资 | `jiangsuguozi` | `official_government` |
+| 本地宝南京招聘 | `bdbnjzhaopin` | `local_aggregator` |
+| 外企招聘 | `offershezhao` | `vertical_aggregator` |
+| 南京市国企招聘 | `gh_48c46f9627e0` | `non_official_aggregator` |
+| 国聚优职网 | `rijejianzhiw` | `non_official_aggregator` |
+| 江苏招聘信息 | `js_zhaokao` | `non_official_aggregator` |
+
+- 顺序：六个号定向搜索 → 通用公众号搜索 → 原公告核验；不新增第六渠道，仍受 3 页/30 条上限。
+- 身份：名称不等于账号；必须用主页、微信号、主体或文章署名核实。`identity_status` 只写 `verified / unverified`，未核实不得冒充官方号。
+- 覆盖：每轮逐号记录 `wechat_accounts[]`：`name / account_id / source_quality / identity_status / result_status / checked_at`；`result_status` 只写 `checked / empty / blocked / not_run`。
+- 未检索不等于没有岗位；无结果写“本轮未发现”；只有 `official_government / official_enterprise` 可写“官方发布”，聚合号只写“发现线索，已回原公告核实”。
+
 ### 4.6 公共渠道
 
 - 中国就业网、地方人社局、国资委、高校就业网、公司官网招聘页。

@@ -127,6 +127,37 @@ if (!Array.isArray(reviewLinks)) {
   }
 }
 
+const wechatAccounts = data.wechat_accounts;
+if (wechatAccounts !== undefined) {
+  if (!Array.isArray(wechatAccounts)) {
+    errors.push("wechat_accounts: must be an array");
+  } else {
+    const names = new Set();
+    for (const [index, account] of wechatAccounts.entries()) {
+      const where = `wechat_accounts[${index}]`;
+      if (!account || !String(account.name || "").trim()) errors.push(`${where}.name: missing`);
+      if (account && names.has(account.name)) errors.push(`${where}.name: duplicate`);
+      if (account && account.name) names.add(account.name);
+      if (!account || !["official_government", "official_enterprise", "local_aggregator", "vertical_aggregator", "non_official_aggregator"].includes(account.source_quality)) {
+        errors.push(`${where}.source_quality: invalid`);
+      }
+      if (!account || !["verified", "unverified"].includes(account.identity_status)) {
+        errors.push(`${where}.identity_status: must be verified/unverified`);
+      }
+      if (account && account.identity_status === "verified" && !String(account.account_id || "").trim()) {
+        errors.push(`${where}.account_id: verified needs an ID`);
+      }
+      if (!account || !["checked", "empty", "blocked", "not_run"].includes(account.result_status)) {
+        errors.push(`${where}.result_status: invalid`);
+      }
+      if (!account || !String(account.checked_at || "").trim()) errors.push(`${where}.checked_at: missing`);
+      if (account && account.evidence_url && !/^https?:\/\//.test(String(account.evidence_url))) {
+        errors.push(`${where}.evidence_url: must be http(s)`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.log("FAIL search-run");
   for (const error of errors) console.log("ERROR " + error);

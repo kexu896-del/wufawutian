@@ -10,7 +10,8 @@ const valid = [
   "valid.json",
   "valid-announcement-unreadable.json",
   "valid-user-confirmed-none.json",
-  "valid-user-provided-job.json"
+  "valid-user-provided-job.json",
+  "valid-wechat-accounts.json"
 ];
 const invalid = [
   "invalid-51job-no-date.json",
@@ -18,7 +19,9 @@ const invalid = [
   "invalid-wechat-old.json",
   "invalid-missing-channel.json",
   "invalid-boss-manual-without-login.json",
-  "invalid-review-link-no-url.json"
+  "invalid-review-link-no-url.json",
+  "invalid-wechat-status.json",
+  "invalid-wechat-duplicate.json"
 ];
 const errors = [];
 
