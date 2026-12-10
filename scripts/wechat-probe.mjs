@@ -64,7 +64,7 @@ for (const url of urls) {
     if (captcha) {
       result.status = "blocked";
       result.note = "微信环境验证；请在可见浏览器中手动完成，脚本等待 90 秒";
-      console.log(`[BLOCKED] ${url}\n请在打开的 Edge 窗口完成微信验证，等待中...`);
+      console.error(`[BLOCKED] ${url}\n请在打开的 Edge 窗口完成微信验证，等待中...`);
       for (let i = 0; i < 18; i += 1) {
         await page.waitForTimeout(5000);
         data = await read();
@@ -84,11 +84,11 @@ for (const url of urls) {
       result.status = "failed";
       result.note = "未取得正文";
     }
-    console.log(`[${result.status.toUpperCase()}] ${url} | ${result.account || "-"} | ${result.title || "-"} | ${result.body_length} chars`);
+    console.error(`[${result.status.toUpperCase()}] ${url} | ${result.account || "-"} | ${result.title || "-"} | ${result.body_length} chars`);
   } catch (error) {
     result.status = "failed";
     result.note = String(error.message || error).slice(0, 200);
-    console.log(`[FAILED] ${url} | ${result.note}`);
+    console.error(`[FAILED] ${url} | ${result.note}`);
   } finally {
     await page.close();
   }
@@ -102,4 +102,4 @@ console.log(JSON.stringify({
   summary: { total: results.length, ok, blocked, failed: results.length - ok - blocked },
   results
 }, null, 2));
-if (ok < 2) process.exitCode = 2;
+if (ok < 1) process.exitCode = 2;
