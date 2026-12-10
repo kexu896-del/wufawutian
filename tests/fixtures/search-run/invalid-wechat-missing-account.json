@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-23",
+  "brief": {
+    "roles": [
+      "法务",
+      "合同管理",
+      "合规"
+    ],
+    "city": "南京",
+    "salary_floor": "10K",
+    "window_days": 60
+  },
+  "channels": [
+    {
+      "name": "智联",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 0
+    },
+    {
+      "name": "猎聘",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 1
+    },
+    {
+      "name": "51job",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 1
+    },
+    {
+      "name": "公众号",
+      "status": "blocked",
+      "reason": "验证码/环境异常，正文与日期不可读",
+      "pages": 0,
+      "leads": 0
+    },
+    {
+      "name": "BOSS",
+      "status": "login",
+      "reason": "登录页已打开，等用户扫码/验证后读列表",
+      "pages": 0,
+      "leads": 0,
+      "next_action": "open_login_page",
+      "entry_url": "https://www.zhipin.com/web/user/?ka=header-login"
+    }
+  ],
+  "leads": [
+    {
+      "title": "合同管理专员",
+      "company": "某制造业公司",
+      "city": "南京",
+      "salary_text": "12-18K",
+      "salary_basis": "jd",
+      "source": "51job",
+      "source_url": "https://example.com/job/1",
+      "retrieved_at": "2026-11-23",
+      "posted_at": "2026-11-20",
+      "posted_at_source": "jd_detail",
+      "date_verified_at": "2026-11-23",
+      "status": "live",
+      "job_category": "adjacent",
+      "law_basis": "法学、法律相关专业",
+      "evidence": "合同审查、合同台账",
+      "gaps": "招投标项目经验待确认",
+      "dupe_key": "某制造业公司|合同管理专员|南京"
+    }
+  ],
+  "review_links": [
+    {
+      "company": "某省属国企",
+      "title": "2026 年社会招聘公告",
+      "url": "https://example.com/notice/1",
+      "source": "公众号",
+      "retrieved_at": "2026-11-23",
+      "status": "user_confirm",
+      "note": "附件岗位表待用户下载后确认有无法务岗",
+      "verification_status": "unverified",
+      "attachment_status": "not_attempted"
+    }
+  ],
+  "wechat_accounts": [
+    {
+      "name": "本地宝南京招聘",
+      "account_id": "bdbnjzhaopin",
+      "source_quality": "local_aggregator",
+      "identity_status": "verified",
+      "result_status": "checked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/XtMRvCE8gE9-VmuiN91ZBA"
+    },
+    {
+      "name": "国聚优职网",
+      "account_id": "rijejianzhiw",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "not_run",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/dd9MJzQQ5hQ8bUlcgo6cLQ"
+    },
+    {
+      "name": "南京市国企招聘",
+      "account_id": "gh_48c46f9627e0",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "blocked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/pZ2vpegngpa4NP36o5MLZQ"
+    },
+    {
+      "name": "外企招聘",
+      "account_id": "offershezhao",
+      "source_quality": "vertical_aggregator",
+      "identity_status": "verified",
+      "result_status": "empty",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/S0xGPDt8Jb5prWU8Tu7hTw"
+    },
+    {
+      "name": "江苏招聘信息",
+      "account_id": "js_zhaokao",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "checked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/9dpv3DJNyxk2nalwY4XR9g"
+    }
+  ]
+}

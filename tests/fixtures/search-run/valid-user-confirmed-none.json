@@ -1,12 +1,51 @@
 {
   "date": "2026-12-09",
-  "brief": { "roles": ["法务"], "city": "南京", "salary_floor": "10K", "window_days": 30 },
+  "brief": {
+    "roles": [
+      "法务"
+    ],
+    "city": "南京",
+    "salary_floor": "10K",
+    "window_days": 30
+  },
   "channels": [
-    { "name": "智联", "status": "done", "reason": "", "pages": 1, "leads": 0 },
-    { "name": "猎聘", "status": "done", "reason": "", "pages": 1, "leads": 0 },
-    { "name": "51job", "status": "done", "reason": "", "pages": 1, "leads": 0 },
-    { "name": "公众号", "status": "blocked", "reason": "岗位表附件未读取", "pages": 0, "leads": 0 },
-    { "name": "BOSS", "status": "login", "reason": "登录页已打开，等用户验证", "pages": 0, "leads": 0, "entry_url": "https://www.zhipin.com/web/user/", "next_action": "open_login_page" }
+    {
+      "name": "智联",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 0
+    },
+    {
+      "name": "猎聘",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 0
+    },
+    {
+      "name": "51job",
+      "status": "done",
+      "reason": "",
+      "pages": 1,
+      "leads": 0
+    },
+    {
+      "name": "公众号",
+      "status": "blocked",
+      "reason": "岗位表附件未读取",
+      "pages": 0,
+      "leads": 0
+    },
+    {
+      "name": "BOSS",
+      "status": "login",
+      "reason": "登录页已打开，等用户验证",
+      "pages": 0,
+      "leads": 0,
+      "entry_url": "https://www.zhipin.com/web/user/",
+      "next_action": "open_login_page"
+    }
   ],
   "leads": [],
   "review_links": [
@@ -20,6 +59,62 @@
       "verification_status": "user_confirmed",
       "attachment_status": "unreadable",
       "note": "用户已打开岗位表，确认无法务岗"
+    }
+  ],
+  "wechat_accounts": [
+    {
+      "name": "本地宝南京招聘",
+      "account_id": "bdbnjzhaopin",
+      "source_quality": "local_aggregator",
+      "identity_status": "verified",
+      "result_status": "checked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/XtMRvCE8gE9-VmuiN91ZBA"
+    },
+    {
+      "name": "国聚优职网",
+      "account_id": "rijejianzhiw",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "not_run",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/dd9MJzQQ5hQ8bUlcgo6cLQ"
+    },
+    {
+      "name": "南京市国企招聘",
+      "account_id": "gh_48c46f9627e0",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "blocked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/pZ2vpegngpa4NP36o5MLZQ"
+    },
+    {
+      "name": "外企招聘",
+      "account_id": "offershezhao",
+      "source_quality": "vertical_aggregator",
+      "identity_status": "verified",
+      "result_status": "empty",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/S0xGPDt8Jb5prWU8Tu7hTw"
+    },
+    {
+      "name": "江苏招聘信息",
+      "account_id": "js_zhaokao",
+      "source_quality": "non_official_aggregator",
+      "identity_status": "verified",
+      "result_status": "checked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/9dpv3DJNyxk2nalwY4XR9g"
+    },
+    {
+      "name": "江苏国资",
+      "account_id": "jiangsuguozi",
+      "source_quality": "official_government",
+      "identity_status": "verified",
+      "result_status": "checked",
+      "checked_at": "2026-12-10",
+      "evidence_url": "https://mp.weixin.qq.com/s/WmJZXzSbauZmRGKHnkoCWg"
     }
   ]
 }

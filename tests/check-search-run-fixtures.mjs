@@ -21,7 +21,8 @@ const invalid = [
   "invalid-boss-manual-without-login.json",
   "invalid-review-link-no-url.json",
   "invalid-wechat-status.json",
-  "invalid-wechat-duplicate.json"
+  "invalid-wechat-duplicate.json",
+  "invalid-wechat-missing-account.json"
 ];
 const errors = [];
 

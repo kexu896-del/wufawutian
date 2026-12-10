@@ -316,7 +316,8 @@ next_action: 12-17 确认是否重发
 
 - 顺序：六个号定向搜索 → 通用公众号搜索 → 原公告核验；不新增第六渠道，仍受 3 页/30 条上限。
 - 身份：名称不等于账号；必须用主页、微信号、主体或文章署名核实。`identity_status` 只写 `verified / unverified`，未核实不得冒充官方号。
-- 覆盖：每轮逐号记录 `wechat_accounts[]`：`name / account_id / source_quality / identity_status / result_status / checked_at`；`result_status` 只写 `checked / empty / blocked / not_run`。
+- 覆盖：完整岗位搜索必须包含六个公众号，不能缺项；未搜索写 `not_run`，但不能省略。每号记录 `name / account_id / source_quality / identity_status / result_status / checked_at / evidence_url`；`result_status` 只写 `checked / empty / blocked / not_run`。
+- `identity_status: verified` 必须有可追溯的 `evidence_url`（主页或文章链接），只填 ID 不算已核验；`unverified` 可留空，但不得写成官方号。
 - 未检索不等于没有岗位；无结果写“本轮未发现”；只有 `official_government / official_enterprise` 可写“官方发布”，聚合号只写“发现线索，已回原公告核实”。
 
 ### 4.6 公共渠道
