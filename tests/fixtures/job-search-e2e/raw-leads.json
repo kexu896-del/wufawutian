@@ -295,5 +295,42 @@
     "legal_basis": "法务岗位本身",
     "job_category": "direct",
     "jd_complete": false
+  },
+  {
+    "id": "L12",
+    "company": "南京国资数字科技有限公司",
+    "employer_legal_name": "南京国资数字科技有限公司",
+    "canonical_company_group": "南京国资数字科技",
+    "title": "合规专员",
+    "city": "南京",
+    "source": "公众号",
+    "source_url": "https://example.com/notice/ann-1",
+    "source_type": "official_announcement",
+    "announcement_url": "https://example.com/notice/ann-1",
+    "batch_id": "BATCH-01",
+    "attachment_status": "parsed",
+    "posted_at": "2026-12-01",
+    "jd_status": "open",
+    "salary_min": 10,
+    "salary_max": 14,
+    "salary_text": "10-14K",
+    "duties": [
+      "合同审核",
+      "合规制度",
+      "合规培训"
+    ],
+    "duty_tags": [
+      "contract_review",
+      "compliance"
+    ],
+    "legal_basis": "法务岗位本身",
+    "job_category": "direct",
+    "announcement_updates": [
+      {
+        "change_type": "deadline_extension",
+        "date": "2026-12-12",
+        "note": "报名延至12-20"
+      }
+    ]
   }
 ]

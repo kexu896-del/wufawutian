@@ -19,6 +19,24 @@ export function normalizeTitle(title) {
     .replace(/急聘|高薪/g, '');
 }
 
+export const SOURCE_TYPES = [
+  'official_announcement',
+  'official_job_page',
+  'platform_listing',
+  'wechat_repost',
+  'user_provided'
+];
+
+export function normalizeSourceType(lead) {
+  return SOURCE_TYPES.includes(lead.source_type) ? lead.source_type : 'platform_listing';
+}
+
+export function makeAnnouncementId(lead) {
+  if (lead.announcement_id) return lead.announcement_id;
+  if (!lead.announcement_url) return '';
+  return 'ANN-' + crypto.createHash('sha1').update(String(lead.announcement_url)).digest('hex').slice(0, 10).toUpperCase();
+}
+
 export function canonicalKey(lead) {
   const legal = normalizeCompany(lead.employer_legal_name || lead.company);
   return `${legal}|${normalizeTitle(lead.title)}|${lead.city}`;
@@ -99,7 +117,12 @@ export function runJobSearch(rawLeads, brief) {
       sources,
       job_id: makeJobId(first),
       canonical_company_group: companyGroup(first.employer_legal_name || first.company),
-      canonical_key: `${first.company}|${first.title}|${first.city}`
+      canonical_key: `${first.company}|${first.title}|${first.city}`,
+      source_type: normalizeSourceType(first),
+      announcement_id: makeAnnouncementId(first),
+      batch_id: first.batch_id || '',
+      attachment_status: first.attachment_status || 'not_attempted',
+      announcement_updates: leads.flatMap((lead) => lead.announcement_updates || [])
     };
     const decision = classify(merged, brief);
     return { ...merged, ...decision };
@@ -133,6 +156,11 @@ export function runJobSearch(rawLeads, brief) {
       title: job.title,
       city: job.city,
       sources: job.sources,
+      source_type: job.source_type,
+      announcement_id: job.announcement_id,
+      batch_id: job.batch_id,
+      attachment_status: job.attachment_status,
+      announcement_updates: job.announcement_updates,
       posted_at: job.posted_at,
       current_status: job.current_status,
       action: job.action,

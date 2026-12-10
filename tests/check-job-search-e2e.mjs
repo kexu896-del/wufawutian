@@ -51,4 +51,9 @@ const nearDup = runJobSearch([
 ], brief);
 assert.equal(nearDup.canonical_jobs.length, 2);
 assert.equal(nearDup.canonical_jobs.every((job) => job.possible_duplicate === true), true);
+const announced = result.canonical_jobs.find((job) => job.company === "南京国资数字科技有限公司");
+assert.equal(announced.source_type, "official_announcement");
+assert.equal(announced.batch_id, "BATCH-01");
+assert.equal(announced.attachment_status, "parsed");
+assert.equal(announced.announcement_updates[0].change_type, "deadline_extension");
 console.log(`PASS job-search-e2e: ${result.canonical_jobs.length} jobs, ${Object.keys(result.actions).length} action queues, ${result.quality.duplicates_merged} merged`);

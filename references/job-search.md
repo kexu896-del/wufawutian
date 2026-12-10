@@ -162,6 +162,14 @@ employer_legal_name: 南京云杉科技有限公司  # 实际招聘/用工主体
 canonical_company_group: 南京云杉科技       # 仅用于集团归类
 canonical_title: 法务专员
 duty_tags: [contract_review, litigation]  # 从原 JD 提取的职责标签
+source_type: official_announcement # official_announcement / official_job_page / platform_listing / wechat_repost / user_provided
+announcement_id: ANN-A1B2C3D4E5  # 同一招聘公告的稳定 ID
+batch_id: BATCH-01            # 同一公告的批次；补充公告沿用或新建
+attachment_status: parsed     # parsed / unreadable / not_attempted
+announcement_updates:         # 同一公告的变更，不改历史
+  - change_type: deadline_extension # new_batch / supplement / deadline_extension / condition_change
+    date: 2026-12-12
+    note: 报名延至 12-20
 posted_at: 2026-12-01        # 平台可确认的原发布日期；未知写 unknown
 first_seen_at: 2026-12-08    # 首次发现
 last_seen_at: 2026-12-09     # 最近一次仍能看到
@@ -177,6 +185,12 @@ material_changes: []         # 薪资/职责/门槛等实质变化
 ```
 
 四个日期不能混用：`posted_at` 是原发布，`first_seen_at` 是首次发现，`last_seen_at` 是最近仍看到，`last_verified_at` 是最近打开原页确认。`reposted: true` 只表示疑似重发，不等于新岗位。
+
+**来源分层**：`official_announcement` 是招聘单位原始公告，`official_job_page` 是官网职位页，`platform_listing` 是平台职位，`wechat_repost` 是公众号转载，`user_provided` 是用户提供。只有官方公告/官网职位页可写“已核实”；转载写“发现线索，已回原公告核实”；只有文章、没有岗位表写“待核实”，不得混写。
+
+**附件提取**：公告附件可读时，先提取岗位表为线索，再走现有字段、主体、标题、`duty_tags`、状态和去重；附件不可读时走 `review_links`，不得判定无岗位。附件状态写 `parsed / unreadable / not_attempted`，不新增附件管理模块。
+
+**公告更新**：同一 `announcement_id` 的补充公告、延期、条件变化写入 `announcement_updates`，用 `change_type: new_batch / supplement / deadline_extension / condition_change`；不改历史，不因延期恢复已关闭岗位；新批次可新建 `batch_id`，仍按岗位主体/标题/标签去重。
 
 状态固定为 **4 个**：`待处理 / 已投 / 面试中 / 已结束`。等回复是 `已投`，等面试结果是 `面试中`，不设“暂缓/待跟进/无反馈关闭”等状态；关闭原因放 `close_reason`（无反馈 / 岗位下架 / 已过期 / 本人放弃 / 条件不符 / 不匹配 / 重复合并 / 其他）。
 
