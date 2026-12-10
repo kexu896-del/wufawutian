@@ -25,7 +25,7 @@ function walk(rel) {
 }
 
 for (const f of ['SKILL.md', 'README.md', '简历工作台.html']) copyFile(f);
-for (const d of ['references', 'training-cases', 'workflows']) walk(d);
+for (const d of ['references', 'training-cases', 'workflows', 'scripts']) walk(d);
 
 function count(p) { let n = 0; (function w(x) { for (const e of fs.readdirSync(x, { withFileTypes: true })) { const q = path.join(x, e.name); if (e.isDirectory()) w(q); else n++; } })(p); return n; }
 console.log(`release=${count(STAGE)} path=${STAGE}`);

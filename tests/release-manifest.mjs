@@ -13,7 +13,7 @@ function countPackageFiles() {
   for (const rel of ["SKILL.md", "README.md", "简历工作台.html"]) {
     if (fs.existsSync(path.join(root, rel))) n += 1;
   }
-  for (const dir of ["references", "training-cases", "workflows"]) {
+  for (const dir of ["references", "training-cases", "workflows", "scripts"]) {
     const abs = path.join(root, dir);
     if (!fs.existsSync(abs)) continue;
     (function walk(p) {

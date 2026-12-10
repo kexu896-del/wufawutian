@@ -1,10 +1,11 @@
-// WeChat article browser probe. Technical validation only; not part of the Skill.
-// Requires playwright-core installed outside the repo, e.g.:
+// Optional WeChat article browser fallback. Playwright is not bundled.
+// Requires playwright-core installed outside the skill, e.g.:
 //   npm install playwright-core --prefix %TEMP%\wfwt-probe
 // and PLAYWRIGHT_CORE_HOME=%TEMP%\wfwt-probe
-// The browser profile is local and git-ignored. No cookies/tokens are saved.
+// The browser profile uses the OS temp directory. No cookies/tokens are saved.
 import { createRequire } from "node:module";
 import path from "node:path";
+import os from "node:os";
 import fs from "node:fs";
 
 const require = createRequire(import.meta.url);
@@ -27,7 +28,7 @@ if (!urls.length) {
   );
 }
 
-const profileDir = path.join(process.cwd(), ".probe-browser");
+const profileDir = path.join(os.tmpdir(), "wfwt-wechat-profile");
 fs.mkdirSync(profileDir, { recursive: true });
 
 const { chromium } = loadPlaywright();
